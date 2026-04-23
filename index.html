@@ -5,1341 +5,220 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LUXUR SHOP – ليبيا</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --gold: #C9A84C;
-    --gold-light: #E8C96A;
-    --gold-dark: #8B6914;
-    --gold-gradient: linear-gradient(135deg, #8B6914, #C9A84C, #E8C96A, #C9A84C, #8B6914);
-    --black: #0A0A0A;
-    --dark: #111111;
-    --dark2: #181818;
-    --dark3: #222222;
-    --white: #F5F0E8;
-    --text-muted: #888;
-  }
-
-- { margin: 0; padding: 0; box-sizing: border-box; }
-
-body {
-background: var(–black);
-color: var(–white);
-font-family: ‘Cairo’, sans-serif;
-overflow-x: hidden;
-min-height: 100vh;
-}
-
-/* ===== SCROLLBAR ===== */
-::-webkit-scrollbar { width: 4px; }
-::-webkit-scrollbar-track { background: var(–black); }
-::-webkit-scrollbar-thumb { background: var(–gold); border-radius: 2px; }
-
-/* ===== GRAIN OVERLAY ===== */
-body::before {
-content: ‘’;
-position: fixed;
-inset: 0;
-background-image: url(“data:image/svg+xml,%3Csvg viewBox=‘0 0 256 256’ xmlns=‘http://www.w3.org/2000/svg’%3E%3Cfilter id=‘noise’%3E%3CfeTurbulence type=‘fractalNoise’ baseFrequency=‘0.9’ numOctaves=‘4’ stitchTiles=‘stitch’/%3E%3C/filter%3E%3Crect width=‘100%25’ height=‘100%25’ filter=‘url(%23noise)’ opacity=‘0.04’/%3E%3C/svg%3E”);
-pointer-events: none;
-z-index: 9999;
-opacity: 0.4;
-}
-
-/* ===== HEADER ===== */
-header {
-position: fixed;
-top: 0; left: 0; right: 0;
-z-index: 1000;
-background: linear-gradient(180deg, rgba(0,0,0,0.98) 0%, rgba(0,0,0,0.85) 100%);
-backdrop-filter: blur(20px);
-border-bottom: 1px solid rgba(201,168,76,0.2);
-padding: 0 2rem;
-height: 70px;
-display: flex;
-align-items: center;
-justify-content: space-between;
-}
-
-.logo-header {
-display: flex;
-align-items: center;
-gap: 12px;
-}
-
-.logo-diamond {
-width: 36px; height: 36px;
-position: relative;
-display: flex; align-items: center; justify-content: center;
-}
-
-.logo-diamond::before {
-content: ‘’;
-position: absolute;
-inset: 0;
-border: 1.5px solid var(–gold);
-transform: rotate(45deg);
-}
-
-.logo-figure {
-width: 16px; height: 20px;
-background: var(–gold);
-clip-path: polygon(50% 0%, 30% 40%, 10% 100%, 90% 100%, 70% 40%);
-position: relative; z-index: 1;
-}
-
-.logo-text-header {
-font-family: ‘Cormorant Garamond’, serif;
-font-size: 1.4rem;
-font-weight: 700;
-letter-spacing: 4px;
-background: var(–gold-gradient);
-background-size: 200%;
--webkit-background-clip: text;
--webkit-text-fill-color: transparent;
-animation: shimmer 3s infinite;
-}
-
-@keyframes shimmer {
-0%,100% { background-position: 0% 50%; }
-50% { background-position: 100% 50%; }
-}
-
-.header-nav { display: flex; gap: 2rem; align-items: center; }
-
-.nav-btn {
-background: none; border: none;
-color: var(–gold); font-family: ‘Cairo’, sans-serif;
-font-size: 0.85rem; cursor: pointer;
-opacity: 0.8; transition: opacity 0.2s;
-letter-spacing: 1px;
-}
-.nav-btn:hover { opacity: 1; }
-
-.admin-btn {
-background: transparent;
-border: 1px solid var(–gold);
-color: var(–gold);
-font-family: ‘Cairo’, sans-serif;
-font-size: 0.8rem;
-padding: 6px 16px;
-cursor: pointer;
-letter-spacing: 1px;
-transition: all 0.3s;
-}
-.admin-btn:hover {
-background: var(–gold);
-color: var(–black);
-}
-
-/* ===== HERO ===== */
-.hero {
-min-height: 100vh;
-display: flex; flex-direction: column;
-align-items: center; justify-content: center;
-position: relative;
-overflow: hidden;
-padding-top: 70px;
-}
-
-.hero-bg {
-position: absolute; inset: 0;
-background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(201,168,76,0.07) 0%, transparent 70%),
-radial-gradient(ellipse 40% 40% at 20% 80%, rgba(201,168,76,0.04) 0%, transparent 60%),
-linear-gradient(180deg, #0A0A0A 0%, #111111 50%, #0A0A0A 100%);
-}
-
-.hero-diamond-large {
-position: absolute;
-width: 500px; height: 500px;
-border: 1px solid rgba(201,168,76,0.15);
-transform: rotate(45deg);
-top: 50%; left: 50%;
-margin-top: -250px; margin-left: -250px;
-animation: rotateSlow 30s linear infinite;
-}
-
-.hero-diamond-large::before {
-content: ‘’;
-position: absolute; inset: 20px;
-border: 1px solid rgba(201,168,76,0.08);
-}
-
-@keyframes rotateSlow {
-from { transform: rotate(45deg); }
-to { transform: rotate(405deg); }
-}
-
-.hero-content {
-position: relative; z-index: 2;
-text-align: center;
-padding: 2rem;
-}
-
-.hero-subtitle {
-font-size: 0.75rem;
-letter-spacing: 6px;
-color: var(–gold);
-margin-bottom: 1.5rem;
-opacity: 0.7;
-animation: fadeUp 1s ease forwards;
-}
-
-.hero-title {
-font-family: ‘Cormorant Garamond’, serif;
-font-size: clamp(4rem, 12vw, 9rem);
-font-weight: 700;
-line-height: 0.9;
-letter-spacing: 8px;
-background: var(–gold-gradient);
-background-size: 300%;
--webkit-background-clip: text;
--webkit-text-fill-color: transparent;
-animation: shimmer 4s infinite, fadeUp 1s ease 0.2s forwards;
-opacity: 0;
-}
-
-.hero-shop {
-font-size: clamp(0.9rem, 3vw, 1.3rem);
-letter-spacing: 12px;
-color: var(–gold);
-opacity: 0.6;
-margin-top: 0.5rem;
-animation: fadeUp 1s ease 0.4s forwards;
-opacity: 0;
-}
-
-.hero-line {
-width: 80px; height: 1px;
-background: var(–gold-gradient);
-margin: 2rem auto;
-animation: expandLine 1s ease 0.6s forwards;
-transform: scaleX(0);
-}
-
-@keyframes expandLine {
-to { transform: scaleX(1); }
-}
-
-.hero-desc {
-font-size: 0.9rem;
-color: var(–text-muted);
-letter-spacing: 1px;
-animation: fadeUp 1s ease 0.8s forwards;
-opacity: 0;
-max-width: 400px; margin: 0 auto;
-}
-
-@keyframes fadeUp {
-from { opacity: 0; transform: translateY(20px); }
-to { opacity: 1; transform: translateY(0); }
-}
-
-.hero-cta {
-margin-top: 2.5rem;
-display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
-animation: fadeUp 1s ease 1s forwards;
-opacity: 0;
-}
-
-.btn-gold {
-background: var(–gold-gradient);
-background-size: 200%;
-color: var(–black);
-border: none;
-padding: 14px 40px;
-font-family: ‘Cairo’, sans-serif;
-font-size: 0.9rem;
-font-weight: 700;
-letter-spacing: 2px;
-cursor: pointer;
-transition: all 0.3s;
-position: relative;
-overflow: hidden;
-}
-
-.btn-gold:hover { background-position: right; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201,168,76,0.3); }
-
-.btn-outline {
-background: transparent;
-color: var(–gold);
-border: 1px solid var(–gold);
-padding: 14px 40px;
-font-family: ‘Cairo’, sans-serif;
-font-size: 0.9rem;
-letter-spacing: 2px;
-cursor: pointer;
-transition: all 0.3s;
-}
-
-.btn-outline:hover { background: rgba(201,168,76,0.1); transform: translateY(-2px); }
-
-/* ===== SECTION ===== */
-section { padding: 5rem 2rem; }
-
-.section-header {
-text-align: center;
-margin-bottom: 3rem;
-}
-
-.section-label {
-font-size: 0.7rem;
-letter-spacing: 6px;
-color: var(–gold);
-opacity: 0.7;
-margin-bottom: 0.5rem;
-}
-
-.section-title {
-font-family: ‘Cormorant Garamond’, serif;
-font-size: clamp(2rem, 5vw, 3.5rem);
-font-weight: 600;
-background: var(–gold-gradient);
-background-size: 200%;
--webkit-background-clip: text;
--webkit-text-fill-color: transparent;
-animation: shimmer 4s infinite;
-letter-spacing: 3px;
-}
-
-.section-divider {
-width: 60px; height: 1px;
-background: var(–gold-gradient);
-margin: 1rem auto 0;
-}
-
-/* ===== CATEGORIES NAV ===== */
-.categories-nav {
-display: flex; justify-content: center;
-gap: 0; flex-wrap: wrap;
-margin-bottom: 3rem;
-border: 1px solid rgba(201,168,76,0.2);
-max-width: 700px;
-margin-left: auto; margin-right: auto;
-}
-
-.cat-tab {
-flex: 1; min-width: 120px;
-background: none; border: none;
-color: var(–gold);
-font-family: ‘Cairo’, sans-serif;
-font-size: 0.9rem;
-padding: 14px 20px;
-cursor: pointer;
-letter-spacing: 1px;
-position: relative;
-transition: all 0.3s;
-border-left: 1px solid rgba(201,168,76,0.2);
-opacity: 0.6;
-}
-
-.cat-tab:first-child { border-left: none; }
-.cat-tab.active { opacity: 1; background: rgba(201,168,76,0.1); }
-.cat-tab.active::after {
-content: ‘’;
-position: absolute;
-bottom: 0; left: 0; right: 0;
-height: 2px;
-background: var(–gold-gradient);
-}
-.cat-tab:hover { opacity: 1; }
-
-/* ===== PRODUCTS GRID ===== */
-.products-grid {
-display: grid;
-grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-gap: 1.5rem;
-max-width: 1200px;
-margin: 0 auto;
-}
-
-.product-card {
-background: var(–dark2);
-border: 1px solid rgba(201,168,76,0.12);
-position: relative;
-overflow: hidden;
-transition: all 0.4s;
-cursor: pointer;
-}
-
-.product-card:hover {
-border-color: rgba(201,168,76,0.5);
-transform: translateY(-4px);
-box-shadow: 0 20px 60px rgba(201,168,76,0.08);
-}
-
-.product-card:hover .product-overlay { opacity: 1; }
-
-.product-img {
-width: 100%;
-aspect-ratio: 3/4;
-object-fit: cover;
-display: block;
-background: var(–dark3);
-position: relative;
-}
-
-.product-img-placeholder {
-width: 100%;
-aspect-ratio: 3/4;
-background: linear-gradient(135deg, #1a1a1a, #222);
-display: flex; flex-direction: column;
-align-items: center; justify-content: center;
-gap: 1rem;
-}
-
-.placeholder-icon {
-font-size: 3rem;
-opacity: 0.3;
-filter: sepia(1) saturate(3) hue-rotate(10deg);
-}
-
-.placeholder-text {
-font-size: 0.75rem;
-color: rgba(201,168,76,0.4);
-letter-spacing: 2px;
-}
-
-.product-overlay {
-position: absolute;
-inset: 0;
-background: rgba(0,0,0,0.7);
-opacity: 0;
-transition: all 0.3s;
-display: flex; flex-direction: column;
-align-items: center; justify-content: center;
-gap: 1rem;
-}
-
-.overlay-btn {
-background: var(–gold);
-color: var(–black);
-border: none;
-padding: 10px 28px;
-font-family: ‘Cairo’, sans-serif;
-font-size: 0.85rem;
-font-weight: 700;
-cursor: pointer;
-letter-spacing: 1px;
-transition: all 0.2s;
-}
-
-.overlay-btn:hover { background: var(–gold-light); }
-
-.product-info {
-padding: 1.2rem;
-border-top: 1px solid rgba(201,168,76,0.1);
-}
-
-.product-category {
-font-size: 0.65rem;
-letter-spacing: 3px;
-color: var(–gold);
-opacity: 0.6;
-margin-bottom: 0.4rem;
-}
-
-.product-name {
-font-family: ‘Cormorant Garamond’, serif;
-font-size: 1.1rem;
-color: var(–white);
-margin-bottom: 0.5rem;
-}
-
-.product-sizes {
-display: flex; gap: 0.4rem; flex-wrap: wrap;
-margin-bottom: 0.8rem;
-}
-
-.size-tag {
-border: 1px solid rgba(201,168,76,0.3);
-color: var(–gold);
-font-size: 0.65rem;
-padding: 2px 7px;
-letter-spacing: 1px;
-}
-
-.product-price {
-font-family: ‘Cormorant Garamond’, serif;
-font-size: 1.4rem;
-color: var(–gold);
-font-weight: 600;
-}
-
-.product-price span {
-font-size: 0.75rem;
-opacity: 0.7;
-font-family: ‘Cairo’, sans-serif;
-}
-
-/* ===== CART PANEL ===== */
-.cart-panel {
-position: fixed;
-top: 0; left: -420px;
-width: 420px;
-height: 100vh;
-background: var(–dark);
-border-right: 1px solid rgba(201,168,76,0.2);
-z-index: 2000;
-transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-display: flex; flex-direction: column;
-overflow: hidden;
-}
-
-.cart-panel.open { left: 0; }
-
-.cart-header {
-padding: 2rem;
-border-bottom: 1px solid rgba(201,168,76,0.15);
-display: flex; justify-content: space-between; align-items: center;
-}
-
-.cart-title {
-font-family: ‘Cormorant Garamond’, serif;
-font-size: 1.5rem;
-background: var(–gold-gradient);
-background-size: 200%;
--webkit-background-clip: text;
--webkit-text-fill-color: transparent;
-letter-spacing: 3px;
-}
-
-.close-btn {
-background: none; border: none;
-color: var(–gold); font-size: 1.5rem;
-cursor: pointer; opacity: 0.7;
-transition: opacity 0.2s;
-}
-
-.close-btn:hover { opacity: 1; }
-
-.cart-city-selector {
-padding: 1rem 2rem;
-border-bottom: 1px solid rgba(201,168,76,0.1);
-}
-
-.cart-city-selector label {
-font-size: 0.75rem;
-color: var(–gold);
-letter-spacing: 2px;
-display: block;
-margin-bottom: 0.6rem;
-opacity: 0.7;
-}
-
-.city-select {
-width: 100%;
-background: var(–dark2);
-border: 1px solid rgba(201,168,76,0.3);
-color: var(–white);
-font-family: ‘Cairo’, sans-serif;
-font-size: 0.9rem;
-padding: 10px 14px;
-cursor: pointer;
-appearance: none;
--webkit-appearance: none;
-background-image: url(“data:image/svg+xml,%3Csvg xmlns=‘http://www.w3.org/2000/svg’ width=‘12’ height=‘8’ viewBox=‘0 0 12 8’%3E%3Cpath d=‘M1 1l5 5 5-5’ stroke=’%23C9A84C’ stroke-width=‘1.5’ fill=‘none’/%3E%3C/svg%3E”);
-background-repeat: no-repeat;
-background-position: left 12px center;
-}
-
-.cart-items {
-flex: 1;
-overflow-y: auto;
-padding: 1rem 2rem;
-}
-
-.cart-item {
-display: flex; gap: 1rem;
-padding: 1rem 0;
-border-bottom: 1px solid rgba(201,168,76,0.08);
-align-items: flex-start;
-}
-
-.cart-item-img {
-width: 60px; height: 80px;
-background: var(–dark3);
-border: 1px solid rgba(201,168,76,0.15);
-flex-shrink: 0;
-display: flex; align-items: center; justify-content: center;
-font-size: 1.5rem;
-}
-
-.cart-item-info { flex: 1; }
-
-.cart-item-name {
-font-family: ‘Cormorant Garamond’, serif;
-font-size: 1rem;
-color: var(–white);
-}
-
-.cart-item-detail {
-font-size: 0.75rem;
-color: var(–text-muted);
-margin-top: 0.2rem;
-}
-
-.cart-item-price {
-color: var(–gold);
-font-size: 0.9rem;
-margin-top: 0.5rem;
-}
-
-.cart-item-remove {
-background: none; border: none;
-color: rgba(201,168,76,0.4);
-cursor: pointer; font-size: 1rem;
-transition: color 0.2s;
-}
-
-.cart-item-remove:hover { color: #e74c3c; }
-
-.cart-quantity {
-display: flex; align-items: center; gap: 0.5rem;
-margin-top: 0.5rem;
-}
-
-.qty-btn {
-width: 24px; height: 24px;
-background: rgba(201,168,76,0.1);
-border: 1px solid rgba(201,168,76,0.3);
-color: var(–gold);
-cursor: pointer; font-size: 1rem;
-display: flex; align-items: center; justify-content: center;
-transition: all 0.2s;
-}
-
-.qty-btn:hover { background: rgba(201,168,76,0.2); }
-
-.qty-num {
-font-size: 0.9rem;
-color: var(–white);
-min-width: 20px; text-align: center;
-}
-
-.cart-footer {
-padding: 1.5rem 2rem;
-border-top: 1px solid rgba(201,168,76,0.15);
-}
-
-.cart-totals { margin-bottom: 1.5rem; }
-
-.cart-row {
-display: flex; justify-content: space-between;
-padding: 0.3rem 0;
-font-size: 0.85rem;
-color: var(–text-muted);
-}
-
-.cart-row.total {
-color: var(–gold);
-font-size: 1.1rem;
-font-family: ‘Cormorant Garamond’, serif;
-border-top: 1px solid rgba(201,168,76,0.2);
-margin-top: 0.5rem;
-padding-top: 0.8rem;
-font-weight: 600;
-}
-
-.city-shipping-badge {
-background: rgba(201,168,76,0.08);
-border: 1px solid rgba(201,168,76,0.2);
-padding: 0.6rem 1rem;
-font-size: 0.8rem;
-color: var(–gold);
-text-align: center;
-margin-bottom: 1rem;
-letter-spacing: 1px;
-}
-
-.checkout-btn {
-width: 100%;
-background: var(–gold-gradient);
-background-size: 200%;
-color: var(–black);
-border: none;
-padding: 16px;
-font-family: ‘Cairo’, sans-serif;
-font-size: 1rem;
-font-weight: 700;
-letter-spacing: 2px;
-cursor: pointer;
-transition: all 0.3s;
-}
-
-.checkout-btn:hover { background-position: right; }
-
-/* ===== CART OVERLAY ===== */
-.cart-overlay {
-position: fixed; inset: 0;
-background: rgba(0,0,0,0.6);
-z-index: 1999;
-opacity: 0; pointer-events: none;
-transition: opacity 0.4s;
-}
-
-.cart-overlay.active { opacity: 1; pointer-events: all; }
-
-/* ===== CART ICON ===== */
-.cart-icon-btn {
-position: relative;
-background: none; border: none;
-color: var(–gold); cursor: pointer;
-font-size: 1.3rem;
-padding: 5px;
-}
-
-.cart-badge {
-position: absolute;
-top: -5px; right: -5px;
-width: 18px; height: 18px;
-background: var(–gold);
-color: var(–black);
-font-size: 0.65rem;
-border-radius: 50%;
-display: flex; align-items: center; justify-content: center;
-font-weight: 700;
-font-family: ‘Cairo’, sans-serif;
-}
-
-/* ===== ADMIN PANEL ===== */
-.admin-panel {
-position: fixed; inset: 0;
-background: rgba(0,0,0,0.95);
-z-index: 3000;
-display: none;
-flex-direction: column;
-overflow-y: auto;
-}
-
-.admin-panel.open { display: flex; }
-
-.admin-inner {
-max-width: 900px;
-margin: 0 auto;
-padding: 3rem 2rem;
-width: 100%;
-}
-
-.admin-header {
-display: flex; justify-content: space-between; align-items: center;
-margin-bottom: 3rem;
-padding-bottom: 1.5rem;
-border-bottom: 1px solid rgba(201,168,76,0.2);
-}
-
-.admin-title {
-font-family: ‘Cormorant Garamond’, serif;
-font-size: 2rem;
-background: var(–gold-gradient);
-background-size: 200%;
--webkit-background-clip: text;
--webkit-text-fill-color: transparent;
-letter-spacing: 4px;
-}
-
-.admin-tabs {
-display: flex; gap: 0;
-border: 1px solid rgba(201,168,76,0.2);
-margin-bottom: 2.5rem;
-flex-wrap: wrap;
-}
-
-.admin-tab {
-flex: 1; min-width: 100px;
-background: none; border: none;
-color: var(–gold);
-font-family: ‘Cairo’, sans-serif;
-font-size: 0.85rem;
-padding: 12px 16px;
-cursor: pointer;
-letter-spacing: 1px;
-opacity: 0.6;
-border-left: 1px solid rgba(201,168,76,0.2);
-transition: all 0.2s;
-}
-
-.admin-tab:first-child { border-left: none; }
-.admin-tab.active { opacity: 1; background: rgba(201,168,76,0.1); }
-
-/* Form */
-.form-group {
-margin-bottom: 1.5rem;
-}
-
-.form-label {
-font-size: 0.75rem;
-letter-spacing: 2px;
-color: var(–gold);
-opacity: 0.8;
-display: block;
-margin-bottom: 0.5rem;
-}
-
-.form-input, .form-select, .form-textarea {
-width: 100%;
-background: var(–dark2);
-border: 1px solid rgba(201,168,76,0.25);
-color: var(–white);
-font-family: ‘Cairo’, sans-serif;
-font-size: 0.9rem;
-padding: 11px 14px;
-transition: border-color 0.2s;
-resize: vertical;
-}
-
-.form-input:focus, .form-select:focus, .form-textarea:focus {
-outline: none;
-border-color: var(–gold);
-}
-
-.form-select {
-appearance: none;
--webkit-appearance: none;
-cursor: pointer;
-background-image: url(“data:image/svg+xml,%3Csvg xmlns=‘http://www.w3.org/2000/svg’ width=‘12’ height=‘8’ viewBox=‘0 0 12 8’%3E%3Cpath d=‘M1 1l5 5 5-5’ stroke=’%23C9A84C’ stroke-width=‘1.5’ fill=‘none’/%3E%3C/svg%3E”);
-background-repeat: no-repeat;
-background-position: left 12px center;
-}
-
-.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-
-.sizes-manager {
-background: var(–dark2);
-border: 1px solid rgba(201,168,76,0.2);
-padding: 1.2rem;
-margin-bottom: 1rem;
-}
-
-.sizes-manager-title {
-font-size: 0.75rem;
-letter-spacing: 2px;
-color: var(–gold);
-opacity: 0.7;
-margin-bottom: 1rem;
-}
-
-.sizes-list {
-display: flex; flex-wrap: wrap; gap: 0.5rem;
-margin-bottom: 1rem;
-}
-
-.size-chip {
-border: 1px solid rgba(201,168,76,0.4);
-color: var(–gold);
-font-size: 0.75rem;
-padding: 4px 10px;
-display: flex; align-items: center; gap: 6px;
-}
-
-.size-chip-remove {
-background: none; border: none;
-color: rgba(201,168,76,0.5);
-cursor: pointer; font-size: 0.9rem;
-line-height: 1; padding: 0;
-}
-
-.size-chip-remove:hover { color: #e74c3c; }
-
-.add-size-row {
-display: flex; gap: 0.5rem;
-}
-
-.add-size-input {
-flex: 1;
-background: var(–dark3);
-border: 1px solid rgba(201,168,76,0.2);
-color: var(–white);
-font-family: ‘Cairo’, sans-serif;
-font-size: 0.85rem;
-padding: 8px 12px;
-}
-
-.add-size-input:focus { outline: none; border-color: var(–gold); }
-
-.add-size-btn {
-background: rgba(201,168,76,0.15);
-border: 1px solid rgba(201,168,76,0.4);
-color: var(–gold);
-font-size: 1rem;
-padding: 8px 16px;
-cursor: pointer;
-transition: all 0.2s;
-}
-
-.add-size-btn:hover { background: rgba(201,168,76,0.25); }
-
-/* Image upload */
-.img-upload-area {
-border: 2px dashed rgba(201,168,76,0.25);
-padding: 2rem;
-text-align: center;
-cursor: pointer;
-transition: border-color 0.2s;
-background: var(–dark2);
-}
-
-.img-upload-area:hover { border-color: var(–gold); }
-
-.img-upload-icon { font-size: 2.5rem; opacity: 0.4; margin-bottom: 0.5rem; }
-
-.img-upload-text {
-font-size: 0.8rem;
-color: var(–gold);
-opacity: 0.6;
-letter-spacing: 1px;
-}
-
-.img-upload-input { display: none; }
-
-.img-preview {
-display: flex; flex-wrap: wrap; gap: 0.5rem;
-margin-top: 0.8rem;
-}
-
-.img-preview-item {
-position: relative;
-width: 80px; height: 80px;
-overflow: hidden;
-}
-
-.img-preview-item img {
-width: 100%; height: 100%;
-object-fit: cover;
-}
-
-.img-preview-remove {
-position: absolute;
-top: 2px; right: 2px;
-width: 18px; height: 18px;
-background: rgba(0,0,0,0.8);
-border: none;
-color: #e74c3c;
-font-size: 0.8rem;
-cursor: pointer;
-display: flex; align-items: center; justify-content: center;
-line-height: 1;
-}
-
-.submit-btn {
-background: var(–gold-gradient);
-background-size: 200%;
-color: var(–black);
-border: none;
-padding: 14px 40px;
-font-family: ‘Cairo’, sans-serif;
-font-size: 0.95rem;
-font-weight: 700;
-letter-spacing: 2px;
-cursor: pointer;
-transition: all 0.3s;
-width: 100%;
-}
-
-.submit-btn:hover { background-position: right; }
-
-/* Products list in admin */
-.admin-products-list {
-display: flex; flex-direction: column; gap: 0.8rem;
-}
-
-.admin-product-row {
-background: var(–dark2);
-border: 1px solid rgba(201,168,76,0.12);
-padding: 1rem 1.5rem;
-display: flex; justify-content: space-between; align-items: center;
-gap: 1rem;
-}
-
-.admin-product-info { flex: 1; }
-
-.admin-product-name {
-font-family: ‘Cormorant Garamond’, serif;
-font-size: 1rem;
-color: var(–white);
-}
-
-.admin-product-meta {
-font-size: 0.75rem;
-color: var(–text-muted);
-margin-top: 0.2rem;
-}
-
-.admin-product-actions { display: flex; gap: 0.5rem; }
-
-.action-btn {
-background: none;
-border: 1px solid rgba(201,168,76,0.3);
-color: var(–gold);
-font-size: 0.8rem;
-padding: 6px 12px;
-cursor: pointer;
-font-family: ‘Cairo’, sans-serif;
-transition: all 0.2s;
-letter-spacing: 1px;
-}
-
-.action-btn:hover { background: rgba(201,168,76,0.1); }
-
-.action-btn.delete { color: #e74c3c; border-color: rgba(231,76,60,0.3); }
-.action-btn.delete:hover { background: rgba(231,76,60,0.1); }
-
-/* Shipping prices */
-.shipping-table {
-width: 100%;
-border-collapse: collapse;
-}
-
-.shipping-table th {
-background: rgba(201,168,76,0.08);
-color: var(–gold);
-font-size: 0.75rem;
-letter-spacing: 2px;
-padding: 10px 14px;
-text-align: right;
-border: 1px solid rgba(201,168,76,0.1);
-}
-
-.shipping-table td {
-padding: 8px 14px;
-border: 1px solid rgba(201,168,76,0.08);
-font-size: 0.85rem;
-color: var(–text-muted);
-background: var(–dark2);
-}
-
-.price-input-cell {
-background: var(–dark3);
-border: 1px solid rgba(201,168,76,0.2);
-color: var(–gold);
-font-family: ‘Cairo’, sans-serif;
-font-size: 0.85rem;
-padding: 6px 10px;
-width: 100px;
-text-align: center;
-}
-
-.price-input-cell:focus { outline: none; border-color: var(–gold); }
-
-.city-name-cell { color: var(–white) !important; font-weight: 600; }
-
-/* ===== NOTIFICATION ===== */
-.notification {
-position: fixed;
-bottom: 2rem;
-left: 50%;
-transform: translateX(-50%) translateY(20px);
-background: var(–dark2);
-border: 1px solid rgba(201,168,76,0.4);
-color: var(–gold);
-padding: 12px 24px;
-font-size: 0.85rem;
-letter-spacing: 1px;
-opacity: 0;
-transition: all 0.4s;
-z-index: 5000;
-pointer-events: none;
-white-space: nowrap;
-}
-
-.notification.show {
-opacity: 1;
-transform: translateX(-50%) translateY(0);
-}
-
-/* ===== PRODUCT MODAL ===== */
-.product-modal {
-position: fixed; inset: 0;
-background: rgba(0,0,0,0.92);
-z-index: 4000;
-display: none;
-align-items: center;
-justify-content: center;
-padding: 2rem;
-}
-
-.product-modal.open { display: flex; }
-
-.modal-inner {
-background: var(–dark);
-border: 1px solid rgba(201,168,76,0.25);
-max-width: 750px;
-width: 100%;
-display: grid;
-grid-template-columns: 1fr 1fr;
-max-height: 90vh;
-overflow-y: auto;
-}
-
-@media (max-width: 600px) {
-.modal-inner { grid-template-columns: 1fr; }
-}
-
-.modal-img {
-aspect-ratio: 3/4;
-background: var(–dark2);
-display: flex; align-items: center; justify-content: center;
-font-size: 4rem;
-}
-
-.modal-info {
-padding: 2rem;
-display: flex; flex-direction: column;
-}
-
-.modal-close {
-align-self: flex-end;
-background: none; border: none;
-color: var(–gold); font-size: 1.5rem;
-cursor: pointer;
-margin-bottom: 1rem;
-opacity: 0.7;
-transition: opacity 0.2s;
-}
-
-.modal-close:hover { opacity: 1; }
-
-.modal-cat {
-font-size: 0.65rem;
-letter-spacing: 4px;
-color: var(–gold);
-opacity: 0.6;
-margin-bottom: 0.5rem;
-}
-
-.modal-name {
-font-family: ‘Cormorant Garamond’, serif;
-font-size: 1.8rem;
-color: var(–white);
-margin-bottom: 1rem;
-}
-
-.modal-desc {
-font-size: 0.85rem;
-color: var(–text-muted);
-line-height: 1.7;
-margin-bottom: 1.5rem;
-}
-
-.modal-size-label {
-font-size: 0.7rem;
-letter-spacing: 2px;
-color: var(–gold);
-opacity: 0.7;
-margin-bottom: 0.6rem;
-}
-
-.modal-sizes { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
-
-.modal-size-btn {
-border: 1px solid rgba(201,168,76,0.3);
-background: none;
-color: var(–gold);
-font-size: 0.8rem;
-padding: 6px 12px;
-cursor: pointer;
-font-family: ‘Cairo’, sans-serif;
-transition: all 0.2s;
-}
-
-.modal-size-btn.selected { background: var(–gold); color: var(–black); }
-
-.modal-price {
-font-family: ‘Cormorant Garamond’, serif;
-font-size: 2rem;
-color: var(–gold);
-margin-bottom: 1.5rem;
-}
-
-.modal-add-btn {
-background: var(–gold-gradient);
-background-size: 200%;
-color: var(–black);
-border: none;
-padding: 14px;
-width: 100%;
-font-family: ‘Cairo’, sans-serif;
-font-size: 0.9rem;
-font-weight: 700;
-letter-spacing: 2px;
-cursor: pointer;
-transition: all 0.3s;
-}
-
-.modal-add-btn:hover { background-position: right; }
-
-/* ===== FOOTER ===== */
-footer {
-background: var(–dark2);
-border-top: 1px solid rgba(201,168,76,0.1);
-padding: 3rem 2rem;
-text-align: center;
-}
-
-.footer-logo {
-font-family: ‘Cormorant Garamond’, serif;
-font-size: 2rem;
-letter-spacing: 8px;
-background: var(–gold-gradient);
-background-size: 200%;
--webkit-background-clip: text;
--webkit-text-fill-color: transparent;
-animation: shimmer 4s infinite;
-margin-bottom: 1rem;
-}
-
-.footer-tagline {
-font-size: 0.75rem;
-letter-spacing: 3px;
-color: var(–gold);
-opacity: 0.5;
-margin-bottom: 2rem;
-}
-
-.footer-cities {
-display: flex; flex-wrap: wrap;
-justify-content: center; gap: 1rem;
-margin-bottom: 2rem;
-}
-
-.footer-city {
-font-size: 0.75rem;
-color: rgba(201,168,76,0.4);
-letter-spacing: 2px;
-}
-
-.footer-copy {
-font-size: 0.7rem;
-color: rgba(255,255,255,0.2);
-letter-spacing: 2px;
-}
-
-/* ===== EMPTY STATE ===== */
-.empty-state {
-text-align: center;
-padding: 4rem 2rem;
-color: rgba(201,168,76,0.3);
-}
-
-.empty-icon { font-size: 4rem; margin-bottom: 1rem; }
-.empty-text { font-size: 0.85rem; letter-spacing: 2px; }
-
-/* ===== RESPONSIVE ===== */
-@media (max-width: 768px) {
-.header-nav { display: none; }
-.form-row { grid-template-columns: 1fr; }
-.cart-panel { width: 100%; left: -100%; }
-.admin-tabs { flex-direction: column; }
-.admin-tab { border-left: none; border-top: 1px solid rgba(201,168,76,0.2); }
-.admin-tab:first-child { border-top: none; }
-.modal-inner { grid-template-columns: 1fr; }
-}
-
-/* === Sizes section === */
-.global-sizes-section { margin-bottom: 2rem; }
-
-.sizes-category-block {
-background: var(–dark2);
-border: 1px solid rgba(201,168,76,0.12);
-padding: 1.2rem;
-margin-bottom: 1rem;
-}
-
-.sizes-cat-title {
-font-size: 0.75rem;
-letter-spacing: 3px;
-color: var(–gold);
-margin-bottom: 1rem;
-opacity: 0.8;
-}
-
-/* Colors available badge */
-.product-badge {
-position: absolute;
-top: 12px; right: 12px;
-background: rgba(0,0,0,0.7);
-border: 1px solid rgba(201,168,76,0.4);
-color: var(–gold);
-font-size: 0.6rem;
-padding: 3px 8px;
-letter-spacing: 2px;
-}
+:root{--gold:#C9A84C;--gold-light:#E8C96A;--gold-dark:#8B6914;--gold-gradient:linear-gradient(135deg,#8B6914,#C9A84C,#E8C96A,#C9A84C,#8B6914);--black:#0A0A0A;--dark:#111111;--dark2:#181818;--dark3:#222222;--white:#F5F0E8;--text-muted:#888;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--black);color:var(--white);font-family:'Cairo',Arial,sans-serif;overflow-x:hidden;min-height:100vh;}
+::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:var(--black);}::-webkit-scrollbar-thumb{background:var(--gold);border-radius:2px;}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:9999;opacity:0.4;}
+@keyframes shimmer{0%,100%{background-position:0% 50%;}50%{background-position:100% 50%;}}
+@keyframes rotateSlow{from{transform:rotate(45deg);}to{transform:rotate(405deg);}}
+@keyframes expandLine{to{transform:scaleX(1);}}
+
+/* HEADER */
+header{position:fixed;top:0;left:0;right:0;z-index:1000;background:linear-gradient(180deg,rgba(0,0,0,0.98),rgba(0,0,0,0.85));backdrop-filter:blur(20px);border-bottom:1px solid rgba(201,168,76,0.2);padding:0 2rem;height:70px;display:flex;align-items:center;justify-content:space-between;}
+.logo-wrap{display:flex;align-items:center;gap:12px;}
+.logo-diamond{width:36px;height:36px;position:relative;display:flex;align-items:center;justify-content:center;}
+.logo-diamond::before{content:’’;position:absolute;inset:0;border:1.5px solid var(–gold);transform:rotate(45deg);}
+.logo-fig{width:16px;height:20px;background:var(–gold);clip-path:polygon(50% 0%,30% 40%,10% 100%,90% 100%,70% 40%);position:relative;z-index:1;}
+.logo-txt{font-family:‘Cormorant Garamond’,Georgia,serif;font-size:1.4rem;font-weight:700;letter-spacing:4px;color:#C9A84C;background:var(–gold-gradient);background-size:200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 3s infinite;}
+.nav-links{display:flex;gap:2rem;align-items:center;}
+.nav-btn{background:none;border:none;color:var(–gold);font-family:‘Cairo’,Arial,sans-serif;font-size:0.85rem;cursor:pointer;opacity:0.8;transition:opacity 0.2s;letter-spacing:1px;}
+.nav-btn:hover{opacity:1;}
+.cart-btn{position:relative;background:none;border:none;color:var(–gold);cursor:pointer;font-size:1.4rem;padding:5px;}
+.cart-badge{position:absolute;top:-5px;right:-5px;width:18px;height:18px;background:var(–gold);color:var(–black);font-size:0.65rem;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;padding-top:70px;}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 40%,rgba(201,168,76,0.07) 0%,transparent 70%),radial-gradient(ellipse 40% 40% at 20% 80%,rgba(201,168,76,0.04) 0%,transparent 60%),linear-gradient(180deg,#0A0A0A 0%,#111111 50%,#0A0A0A 100%);}
+.hero-diamond-lg{position:absolute;width:500px;height:500px;border:1px solid rgba(201,168,76,0.15);transform:rotate(45deg);top:50%;left:50%;margin-top:-250px;margin-left:-250px;animation:rotateSlow 30s linear infinite;}
+.hero-diamond-lg::before{content:’’;position:absolute;inset:20px;border:1px solid rgba(201,168,76,0.08);}
+.hero-content{position:relative;z-index:2;text-align:center;padding:2rem;}
+.hero-sub{font-size:0.75rem;letter-spacing:6px;color:var(–gold);margin-bottom:1.5rem;opacity:0.7;}
+.hero-title{font-family:‘Cormorant Garamond’,Georgia,serif;font-size:clamp(4rem,12vw,9rem);font-weight:700;line-height:0.9;letter-spacing:8px;color:#C9A84C;background:var(–gold-gradient);background-size:300%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 4s infinite;}
+.hero-shop{font-size:clamp(0.9rem,3vw,1.3rem);letter-spacing:12px;color:var(–gold);opacity:0.6;margin-top:0.5rem;}
+.hero-line{width:80px;height:1px;background:var(–gold-gradient);margin:2rem auto;animation:expandLine 1s ease 0.6s forwards;transform:scaleX(0);}
+.hero-desc{font-size:0.9rem;color:var(–text-muted);letter-spacing:1px;max-width:400px;margin:0 auto;}
+.hero-cta{margin-top:2.5rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+.btn-gold{background:var(–gold-gradient);background-size:200%;color:var(–black);border:none;padding:14px 40px;font-family:‘Cairo’,Arial,sans-serif;font-size:0.9rem;font-weight:700;letter-spacing:2px;cursor:pointer;transition:all 0.3s;}
+.btn-gold:hover{background-position:right;transform:translateY(-2px);box-shadow:0 8px 30px rgba(201,168,76,0.3);}
+
+/* SECTIONS */
+section{padding:5rem 2rem;}
+.sec-header{text-align:center;margin-bottom:3rem;}
+.sec-label{font-size:0.7rem;letter-spacing:6px;color:var(–gold);opacity:0.7;margin-bottom:0.5rem;}
+.sec-title{font-family:‘Cormorant Garamond’,Georgia,serif;font-size:clamp(2rem,5vw,3.5rem);font-weight:600;color:#C9A84C;background:var(–gold-gradient);background-size:200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 4s infinite;letter-spacing:3px;}
+.sec-divider{width:60px;height:1px;background:var(–gold-gradient);margin:1rem auto 0;}
+
+/* CATEGORY TABS */
+.cat-nav{display:flex;justify-content:center;flex-wrap:wrap;border:1px solid rgba(201,168,76,0.2);max-width:700px;margin:0 auto 3rem;}
+.cat-tab{flex:1;min-width:120px;background:none;border:none;color:var(–gold);font-family:‘Cairo’,Arial,sans-serif;font-size:0.9rem;padding:14px 20px;cursor:pointer;letter-spacing:1px;position:relative;transition:all 0.3s;border-left:1px solid rgba(201,168,76,0.2);opacity:0.6;}
+.cat-tab:first-child{border-left:none;}
+.cat-tab.active{opacity:1;background:rgba(201,168,76,0.1);}
+.cat-tab.active::after{content:’’;position:absolute;bottom:0;left:0;right:0;height:2px;background:var(–gold-gradient);}
+.cat-tab:hover{opacity:1;}
+
+/* PRODUCTS */
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.5rem;max-width:1200px;margin:0 auto;}
+.product-card{background:var(–dark2);border:1px solid rgba(201,168,76,0.12);position:relative;overflow:hidden;transition:all 0.4s;cursor:pointer;}
+.product-card:hover{border-color:rgba(201,168,76,0.5);transform:translateY(-4px);box-shadow:0 20px 60px rgba(201,168,76,0.08);}
+.product-card:hover .prod-overlay{opacity:1;}
+.prod-img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;}
+.prod-placeholder{width:100%;aspect-ratio:3/4;background:linear-gradient(135deg,#1a1a1a,#222);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;}
+.prod-ph-icon{font-size:3rem;opacity:0.3;}
+.prod-ph-txt{font-size:0.75rem;color:rgba(201,168,76,0.4);letter-spacing:2px;}
+.prod-overlay{position:absolute;inset:0;background:rgba(0,0,0,0.7);opacity:0;transition:all 0.3s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;}
+.ov-btn{background:var(–gold);color:var(–black);border:none;padding:10px 28px;font-family:‘Cairo’,Arial,sans-serif;font-size:0.85rem;font-weight:700;cursor:pointer;letter-spacing:1px;transition:all 0.2s;}
+.ov-btn:hover{background:var(–gold-light);}
+.ov-btn-outline{background:transparent;border:1px solid var(–gold);color:var(–gold);padding:10px 28px;font-family:‘Cairo’,Arial,sans-serif;font-size:0.85rem;cursor:pointer;letter-spacing:1px;transition:all 0.2s;}
+.ov-btn-outline:hover{background:rgba(201,168,76,0.1);}
+.prod-badge{position:absolute;top:12px;right:12px;background:rgba(0,0,0,0.7);border:1px solid rgba(201,168,76,0.4);color:var(–gold);font-size:0.6rem;padding:3px 8px;letter-spacing:2px;}
+.prod-info{padding:1.2rem;border-top:1px solid rgba(201,168,76,0.1);}
+.prod-cat{font-size:0.65rem;letter-spacing:3px;color:var(–gold);opacity:0.6;margin-bottom:0.4rem;}
+.prod-name{font-family:‘Cormorant Garamond’,Georgia,serif;font-size:1.1rem;color:var(–white);margin-bottom:0.5rem;}
+.prod-sizes{display:flex;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.8rem;}
+.size-tag{border:1px solid rgba(201,168,76,0.3);color:var(–gold);font-size:0.65rem;padding:2px 7px;letter-spacing:1px;}
+.prod-price{font-family:‘Cormorant Garamond’,Georgia,serif;font-size:1.4rem;color:var(–gold);font-weight:600;}
+.prod-price span{font-size:0.75rem;opacity:0.7;font-family:‘Cairo’,Arial,sans-serif;}
+
+/* CART */
+.cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:1999;opacity:0;pointer-events:none;transition:opacity 0.4s;}
+.cart-overlay.active{opacity:1;pointer-events:all;}
+.cart-panel{position:fixed;top:0;left:-420px;width:420px;height:100vh;background:var(–dark);border-right:1px solid rgba(201,168,76,0.2);z-index:2000;transition:left 0.4s cubic-bezier(0.4,0,0.2,1);display:flex;flex-direction:column;overflow:hidden;}
+.cart-panel.open{left:0;}
+.cart-hdr{padding:2rem;border-bottom:1px solid rgba(201,168,76,0.15);display:flex;justify-content:space-between;align-items:center;}
+.cart-title{font-family:‘Cormorant Garamond’,Georgia,serif;font-size:1.5rem;color:#C9A84C;background:var(–gold-gradient);background-size:200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:3px;}
+.close-x{background:none;border:none;color:var(–gold);font-size:1.5rem;cursor:pointer;opacity:0.7;transition:opacity 0.2s;}
+.close-x:hover{opacity:1;}
+.city-sel-wrap{padding:1rem 2rem;border-bottom:1px solid rgba(201,168,76,0.1);}
+.city-sel-wrap label{font-size:0.75rem;color:var(–gold);letter-spacing:2px;display:block;margin-bottom:0.6rem;opacity:0.7;}
+.city-sel{width:100%;background:var(–dark2);border:1px solid rgba(201,168,76,0.3);color:var(–white);font-family:‘Cairo’,Arial,sans-serif;font-size:0.9rem;padding:10px 14px;cursor:pointer;appearance:none;-webkit-appearance:none;background-image:url(“data:image/svg+xml,%3Csvg xmlns=‘http://www.w3.org/2000/svg’ width=‘12’ height=‘8’ viewBox=‘0 0 12 8’%3E%3Cpath d=‘M1 1l5 5 5-5’ stroke=’%23C9A84C’ stroke-width=‘1.5’ fill=‘none’/%3E%3C/svg%3E”);background-repeat:no-repeat;background-position:left 12px center;}
+.cart-items{flex:1;overflow-y:auto;padding:1rem 2rem;}
+.cart-item{display:flex;gap:1rem;padding:1rem 0;border-bottom:1px solid rgba(201,168,76,0.08);align-items:flex-start;}
+.ci-img{width:60px;height:80px;background:var(–dark3);border:1px solid rgba(201,168,76,0.15);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1.5rem;overflow:hidden;}
+.ci-img img{width:100%;height:100%;object-fit:cover;}
+.ci-info{flex:1;}
+.ci-name{font-family:‘Cormorant Garamond’,Georgia,serif;font-size:1rem;color:var(–white);}
+.ci-detail{font-size:0.75rem;color:var(–text-muted);margin-top:0.2rem;}
+.ci-price{color:var(–gold);font-size:0.9rem;margin-top:0.5rem;}
+.ci-qty{display:flex;align-items:center;gap:0.5rem;margin-top:0.5rem;}
+.qty-btn{width:24px;height:24px;background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.3);color:var(–gold);cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;transition:all 0.2s;}
+.qty-btn:hover{background:rgba(201,168,76,0.2);}
+.qty-n{font-size:0.9rem;color:var(–white);min-width:20px;text-align:center;}
+.ci-rm{background:none;border:none;color:rgba(201,168,76,0.4);cursor:pointer;font-size:1rem;transition:color 0.2s;}
+.ci-rm:hover{color:#e74c3c;}
+.cart-footer{padding:1.5rem 2rem;border-top:1px solid rgba(201,168,76,0.15);}
+.ship-badge{background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.2);padding:0.6rem 1rem;font-size:0.8rem;color:var(–gold);text-align:center;margin-bottom:1rem;letter-spacing:1px;}
+.cart-row{display:flex;justify-content:space-between;padding:0.3rem 0;font-size:0.85rem;color:var(–text-muted);}
+.cart-row.total{color:var(–gold);font-size:1.1rem;font-family:‘Cormorant Garamond’,Georgia,serif;border-top:1px solid rgba(201,168,76,0.2);margin-top:0.5rem;padding-top:0.8rem;font-weight:600;}
+.checkout-btn{width:100%;background:var(–gold-gradient);background-size:200%;color:var(–black);border:none;padding:16px;font-family:‘Cairo’,Arial,sans-serif;font-size:1rem;font-weight:700;letter-spacing:2px;cursor:pointer;transition:all 0.3s;margin-top:1rem;}
+.checkout-btn:hover{background-position:right;}
+
+/* MODAL */
+.product-modal{position:fixed;inset:0;background:rgba(0,0,0,0.92);z-index:4000;display:none;align-items:center;justify-content:center;padding:2rem;}
+.product-modal.open{display:flex;}
+.modal-inner{background:var(–dark);border:1px solid rgba(201,168,76,0.25);max-width:750px;width:100%;display:grid;grid-template-columns:1fr 1fr;max-height:90vh;overflow-y:auto;}
+.modal-img-wrap{aspect-ratio:3/4;background:var(–dark2);display:flex;align-items:center;justify-content:center;font-size:4rem;overflow:hidden;}
+.modal-img-wrap img{width:100%;height:100%;object-fit:cover;}
+.modal-info{padding:2rem;display:flex;flex-direction:column;}
+.modal-close{align-self:flex-end;background:none;border:none;color:var(–gold);font-size:1.5rem;cursor:pointer;opacity:0.7;margin-bottom:1rem;}
+.modal-close:hover{opacity:1;}
+.modal-cat{font-size:0.65rem;letter-spacing:4px;color:var(–gold);opacity:0.6;margin-bottom:0.5rem;}
+.modal-name{font-family:‘Cormorant Garamond’,Georgia,serif;font-size:1.8rem;color:var(–white);margin-bottom:1rem;}
+.modal-desc{font-size:0.85rem;color:var(–text-muted);line-height:1.7;margin-bottom:1.5rem;}
+.modal-size-lbl{font-size:0.7rem;letter-spacing:2px;color:var(–gold);opacity:0.7;margin-bottom:0.6rem;}
+.modal-sizes{display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1.5rem;}
+.modal-size-btn{border:1px solid rgba(201,168,76,0.3);background:none;color:var(–gold);font-size:0.8rem;padding:6px 12px;cursor:pointer;font-family:‘Cairo’,Arial,sans-serif;transition:all 0.2s;}
+.modal-size-btn.selected{background:var(–gold);color:var(–black);}
+.modal-price{font-family:‘Cormorant Garamond’,Georgia,serif;font-size:2rem;color:var(–gold);margin-bottom:1.5rem;}
+.modal-add-btn{background:var(–gold-gradient);background-size:200%;color:var(–black);border:none;padding:14px;width:100%;font-family:‘Cairo’,Arial,sans-serif;font-size:0.9rem;font-weight:700;letter-spacing:2px;cursor:pointer;transition:all 0.3s;}
+.modal-add-btn:hover{background-position:right;}
+
+/* SHIPPING TABLE */
+.ship-tbl{width:100%;border-collapse:collapse;}
+.ship-tbl th{background:rgba(201,168,76,0.08);color:var(–gold);font-size:0.75rem;letter-spacing:2px;padding:10px 14px;text-align:right;border:1px solid rgba(201,168,76,0.1);}
+.ship-tbl td{padding:8px 14px;border:1px solid rgba(201,168,76,0.08);font-size:0.85rem;color:var(–text-muted);background:var(–dark2);}
+.city-cell{color:var(–white)!important;font-weight:600;}
+
+/* FOOTER */
+footer{background:var(–dark2);border-top:1px solid rgba(201,168,76,0.1);padding:3rem 2rem;text-align:center;}
+.footer-logo{font-family:‘Cormorant Garamond’,Georgia,serif;font-size:2rem;letter-spacing:8px;color:#C9A84C;background:var(–gold-gradient);background-size:200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 4s infinite;margin-bottom:1rem;}
+.footer-tag{font-size:0.75rem;letter-spacing:3px;color:var(–gold);opacity:0.5;margin-bottom:2rem;}
+.footer-cities{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;margin-bottom:2rem;}
+.footer-city{font-size:0.75rem;color:rgba(201,168,76,0.4);letter-spacing:2px;}
+.footer-copy{font-size:0.7rem;color:rgba(255,255,255,0.2);letter-spacing:2px;}
+
+/* NOTIFY */
+.notification{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(20px);background:var(–dark2);border:1px solid rgba(201,168,76,0.4);color:var(–gold);padding:12px 24px;font-size:0.85rem;letter-spacing:1px;opacity:0;transition:all 0.4s;z-index:5000;pointer-events:none;white-space:nowrap;}
+.notification.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* EMPTY */
+.empty-state{text-align:center;padding:4rem 2rem;color:rgba(201,168,76,0.3);}
+.empty-icon{font-size:4rem;margin-bottom:1rem;}
+.empty-text{font-size:0.85rem;letter-spacing:2px;}
+
+@media(max-width:768px){.nav-links{display:none;}.cart-panel{width:100%;left:-100%;}.modal-inner{grid-template-columns:1fr;}}
+@media(max-width:600px){.modal-inner{grid-template-columns:1fr;}}
 </style>
 
 </head>
 <body>
 
-<!-- HEADER -->
-
 <header>
-  <div class="logo-header">
-    <div class="logo-diamond">
-      <div class="logo-figure"></div>
-    </div>
-    <div class="logo-text-header">LUXUR SHOP</div>
+  <div class="logo-wrap">
+    <div class="logo-diamond"><div class="logo-fig"></div></div>
+    <div class="logo-txt">LUXUR SHOP</div>
   </div>
-  <nav class="header-nav">
-    <button class="nav-btn" onclick="scrollToSection('products')">المنتجات</button>
-    <button class="nav-btn" onclick="scrollToSection('categories')">الأقسام</button>
-    <button class="nav-btn" onclick="scrollToSection('shipping')">التوصيل</button>
+  <nav class="nav-links">
+    <button class="nav-btn" onclick="scrollTo('products')">المنتجات</button>
+    <button class="nav-btn" onclick="scrollTo('shipping')">التوصيل</button>
   </nav>
-  <div style="display:flex;gap:1rem;align-items:center;">
-    <button class="cart-icon-btn" onclick="toggleCart()">
-      🛒
-      <div class="cart-badge" id="cartBadge">0</div>
-    </button>
-    <button class="admin-btn" onclick="openAdmin()">لوحة التحكم ⚙</button>
-  </div>
+  <button class="cart-btn" onclick="toggleCart()">
+    🛒<div class="cart-badge" id="cartBadge">0</div>
+  </button>
 </header>
-
-<!-- CART OVERLAY -->
 
 <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
 
-<!-- CART PANEL -->
-
 <div class="cart-panel" id="cartPanel">
-  <div class="cart-header">
+  <div class="cart-hdr">
     <div class="cart-title">سلة التسوق</div>
-    <button class="close-btn" onclick="toggleCart()">✕</button>
+    <button class="close-x" onclick="toggleCart()">✕</button>
   </div>
-  <div class="cart-city-selector">
-    <label>اختر مدينتك للتوصيل</label>
-    <select class="city-select" id="citySelect" onchange="updateCartTotals()">
-      <option value="">— اختر المدينة —</option>
+  <div class="city-sel-wrap">
+    <label>اختري مدينتك للتوصيل</label>
+    <select class="city-sel" id="citySelect" onchange="updateTotals()">
+      <option value="">— اختري المدينة —</option>
     </select>
   </div>
   <div class="cart-items" id="cartItems"></div>
   <div class="cart-footer">
-    <div class="city-shipping-badge" id="shippingBadge" style="display:none"></div>
-    <div class="cart-totals">
-      <div class="cart-row"><span>المجموع الفرعي</span><span id="subtotalDisplay">0 د.ل</span></div>
-      <div class="cart-row"><span>رسوم التوصيل</span><span id="shippingDisplay">0 د.ل</span></div>
-      <div class="cart-row total"><span>الإجمالي</span><span id="totalDisplay">0 د.ل</span></div>
-    </div>
+    <div class="ship-badge" id="shipBadge" style="display:none;"></div>
+    <div class="cart-row"><span>المجموع الفرعي</span><span id="subtotal">0 د.ل</span></div>
+    <div class="cart-row"><span>رسوم التوصيل</span><span id="shipCost">0 د.ل</span></div>
+    <div class="cart-row total"><span>الإجمالي</span><span id="totalAmt">0 د.ل</span></div>
     <button class="checkout-btn">إتمام الطلب →</button>
   </div>
 </div>
 
-<!-- PRODUCT MODAL -->
-
 <div class="product-modal" id="productModal">
   <div class="modal-inner">
-    <div class="modal-img" id="modalImg">👗</div>
+    <div class="modal-img-wrap" id="modalImg"></div>
     <div class="modal-info">
       <button class="modal-close" onclick="closeModal()">✕</button>
-      <div class="modal-cat" id="modalCat">ملابس</div>
-      <div class="modal-name" id="modalName">اسم المنتج</div>
-      <div class="modal-desc" id="modalDesc">وصف المنتج</div>
-      <div class="modal-size-label">اختر المقاس</div>
+      <div class="modal-cat" id="modalCat"></div>
+      <div class="modal-name" id="modalName"></div>
+      <div class="modal-desc" id="modalDesc"></div>
+      <div class="modal-size-lbl">اختري المقاس</div>
       <div class="modal-sizes" id="modalSizes"></div>
-      <div class="modal-price" id="modalPrice">0 د.ل</div>
-      <button class="modal-add-btn" onclick="addToCartFromModal()">إضافة إلى السلة</button>
+      <div class="modal-price" id="modalPrice"></div>
+      <button class="modal-add-btn" onclick="addFromModal()">إضافة إلى السلة ✦</button>
     </div>
   </div>
 </div>
-
-<!-- NOTIFICATION -->
 
 <div class="notification" id="notification"></div>
 
@@ -1347,715 +226,748 @@ letter-spacing: 2px;
 
 <section class="hero">
   <div class="hero-bg"></div>
-  <div class="hero-diamond-large"></div>
+  <div class="hero-diamond-lg"></div>
   <div class="hero-content">
-    <div class="hero-subtitle">✦ ليبيا  •  الأزياء النسائية الراقية  ✦</div>
+    <div class="hero-sub">✦ ليبيا  •  الأزياء النسائية الراقية  ✦</div>
     <div class="hero-title">LUXUR</div>
     <div class="hero-shop">SHOP</div>
     <div class="hero-line"></div>
     <div class="hero-desc">أناقة لا تُضاهى – ملابس، أحذية، وإكسسوارات فاخرة لكل مدن ليبيا</div>
     <div class="hero-cta">
-      <button class="btn-gold" onclick="scrollToSection('products')">تسوّقي الآن</button>
-      <button class="btn-outline" onclick="openAdmin()">إضافة منتجات</button>
+      <button class="btn-gold" onclick="scrollTo('products')">تسوّقي الآن ✦</button>
     </div>
   </div>
 </section>
 
-<!-- CATEGORIES -->
+<!-- CATEGORIES + PRODUCTS -->
 
-<section id="categories" style="padding:2rem;">
-  <div class="section-header">
-    <div class="section-label">✦ أقسامنا ✦</div>
-    <div class="section-title">المجموعات</div>
-    <div class="section-divider"></div>
+<section id="products" style="padding-top:2rem;">
+  <div class="sec-header">
+    <div class="sec-label">✦ أقسامنا ✦</div>
+    <div class="sec-title">المجموعات</div>
+    <div class="sec-divider"></div>
   </div>
-  <div class="categories-nav" id="categoriesNav">
-    <button class="cat-tab active" data-cat="all" onclick="filterProducts('all', this)">الكل</button>
-    <button class="cat-tab" data-cat="clothes" onclick="filterProducts('clothes', this)">👗 ملابس</button>
-    <button class="cat-tab" data-cat="shoes" onclick="filterProducts('shoes', this)">👠 أحذية</button>
-    <button class="cat-tab" data-cat="accessories" onclick="filterProducts('accessories', this)">💍 إكسسوارات</button>
+  <div class="cat-nav">
+    <button class="cat-tab active" onclick="filterCat('all',this)">الكل</button>
+    <button class="cat-tab" onclick="filterCat('clothes',this)">👗 ملابس</button>
+    <button class="cat-tab" onclick="filterCat('shoes',this)">👠 أحذية</button>
+    <button class="cat-tab" onclick="filterCat('accessories',this)">💍 إكسسوارات</button>
   </div>
+  <div class="products-grid" id="productsGrid"></div>
 </section>
 
-<!-- PRODUCTS -->
+<!-- SHIPPING -->
 
-<section id="products" style="padding-top:0;">
-  <div class="products-grid" id="productsGrid">
-    <div class="empty-state" style="grid-column:1/-1;">
-      <div class="empty-icon">✦</div>
-      <div class="empty-text">لا توجد منتجات بعد — أضف منتجاتك من لوحة التحكم</div>
-    </div>
-  </div>
-</section>
-
-<!-- SHIPPING INFO -->
-
-<section id="shipping" style="background:var(--dark2);border-top:1px solid rgba(201,168,76,0.1);border-bottom:1px solid rgba(201,168,76,0.1);">
-  <div class="section-header">
-    <div class="section-label">✦ التوصيل ✦</div>
-    <div class="section-title">أسعار الشحن</div>
-    <div class="section-divider"></div>
+<section id="shipping" style="background:var(--dark2);border-top:1px solid rgba(201,168,76,0.1);">
+  <div class="sec-header">
+    <div class="sec-label">✦ التوصيل ✦</div>
+    <div class="sec-title">أسعار الشحن</div>
+    <div class="sec-divider"></div>
   </div>
   <div style="max-width:800px;margin:0 auto;overflow-x:auto;">
-    <table class="shipping-table" id="publicShippingTable">
-      <thead>
-        <tr>
-          <th>المدينة</th>
-          <th>سعر التوصيل</th>
-          <th>مدة التوصيل</th>
-        </tr>
-      </thead>
-      <tbody id="publicShippingBody"></tbody>
+    <table class="ship-tbl">
+      <thead><tr><th>المدينة</th><th>سعر التوصيل</th><th>مدة التوصيل</th></tr></thead>
+      <tbody id="shipTableBody"></tbody>
     </table>
   </div>
 </section>
 
-<!-- FOOTER -->
-
 <footer>
   <div class="footer-logo">LUXUR SHOP</div>
-  <div class="footer-tagline">✦ أزياء فاخرة لكل مدن ليبيا ✦</div>
+  <div class="footer-tag">✦ أزياء فاخرة لكل مدن ليبيا ✦</div>
   <div class="footer-cities" id="footerCities"></div>
   <div class="footer-copy">© 2025 LUXUR SHOP — جميع الحقوق محفوظة</div>
 </footer>
 
-<!-- ADMIN PANEL -->
-
-<div class="admin-panel" id="adminPanel">
-  <div class="admin-inner">
-    <div class="admin-header">
-      <div class="admin-title">لوحة التحكم – LUXUR</div>
-      <button class="close-btn" onclick="closeAdmin()" style="font-size:2rem;">✕</button>
-    </div>
-
-```
-<div class="admin-tabs">
-  <button class="admin-tab active" onclick="switchAdminTab('addProduct', this)">➕ إضافة منتج</button>
-  <button class="admin-tab" onclick="switchAdminTab('manageProducts', this)">📦 المنتجات</button>
-  <button class="admin-tab" onclick="switchAdminTab('manageSizes', this)">📏 المقاسات</button>
-  <button class="admin-tab" onclick="switchAdminTab('manageShipping', this)">🚚 أسعار التوصيل</button>
-</div>
-
-<!-- ADD PRODUCT TAB -->
-<div id="tab-addProduct">
-  <div class="form-row">
-    <div class="form-group">
-      <label class="form-label">اسم المنتج</label>
-      <input class="form-input" id="pName" placeholder="مثال: فستان سهرة أنيق" />
-    </div>
-    <div class="form-group">
-      <label class="form-label">القسم</label>
-      <select class="form-select" id="pCat">
-        <option value="clothes">👗 ملابس</option>
-        <option value="shoes">👠 أحذية</option>
-        <option value="accessories">💍 إكسسوارات</option>
-      </select>
-    </div>
-  </div>
-
-  <div class="form-group">
-    <label class="form-label">الوصف</label>
-    <textarea class="form-textarea" id="pDesc" rows="3" placeholder="وصف المنتج..."></textarea>
-  </div>
-
-  <div class="form-row">
-    <div class="form-group">
-      <label class="form-label">السعر (دينار ليبي)</label>
-      <input class="form-input" id="pPrice" type="number" placeholder="0" />
-    </div>
-    <div class="form-group">
-      <label class="form-label">الكمية المتوفرة</label>
-      <input class="form-input" id="pQty" type="number" placeholder="0" />
-    </div>
-  </div>
-
-  <!-- Size selector for product -->
-  <div class="form-group">
-    <label class="form-label">المقاسات المتوفرة</label>
-    <div id="productSizesSelector" class="sizes-manager">
-      <div class="sizes-manager-title">اختر المقاسات المتوفرة لهذا المنتج</div>
-      <div id="availSizesList" class="sizes-list"></div>
-    </div>
-  </div>
-
-  <!-- Image upload -->
-  <div class="form-group">
-    <label class="form-label">صورة المنتج</label>
-    <div class="img-upload-area" onclick="document.getElementById('imgInput').click()">
-      <div class="img-upload-icon">📷</div>
-      <div class="img-upload-text">انقري لرفع الصورة</div>
-    </div>
-    <input type="file" id="imgInput" class="img-upload-input" accept="image/*" onchange="handleImgUpload(event)" />
-    <div class="img-preview" id="imgPreview"></div>
-  </div>
-
-  <button class="submit-btn" onclick="addProduct()">✦ إضافة المنتج</button>
-</div>
-
-<!-- MANAGE PRODUCTS TAB -->
-<div id="tab-manageProducts" style="display:none;">
-  <div class="admin-products-list" id="adminProductsList"></div>
-</div>
-
-<!-- MANAGE SIZES TAB -->
-<div id="tab-manageSizes" style="display:none;">
-  <div class="global-sizes-section">
-
-    <div class="sizes-category-block">
-      <div class="sizes-cat-title">📏 مقاسات الملابس</div>
-      <div class="sizes-list" id="clothesSizesList"></div>
-      <div class="add-size-row">
-        <input class="add-size-input" id="clothesSizeInput" placeholder="أضف مقاس (مثال: XL أو 42)" />
-        <button class="add-size-btn" onclick="addSize('clothes')">+</button>
-      </div>
-    </div>
-
-    <div class="sizes-category-block">
-      <div class="sizes-cat-title">👠 مقاسات الأحذية</div>
-      <div class="sizes-list" id="shoesSizesList"></div>
-      <div class="add-size-row">
-        <input class="add-size-input" id="shoesSizeInput" placeholder="أضف مقاس (مثال: 38 أو 39)" />
-        <button class="add-size-btn" onclick="addSize('shoes')">+</button>
-      </div>
-    </div>
-
-    <div class="sizes-category-block">
-      <div class="sizes-cat-title">💍 مقاسات الإكسسوارات</div>
-      <div class="sizes-list" id="accessoriesSizesList"></div>
-      <div class="add-size-row">
-        <input class="add-size-input" id="accessoriesSizeInput" placeholder="أضف مقاس (مثال: M أو واحد قياس)" />
-        <button class="add-size-btn" onclick="addSize('accessories')">+</button>
-      </div>
-    </div>
-
-  </div>
-</div>
-
-<!-- MANAGE SHIPPING TAB -->
-<div id="tab-manageShipping" style="display:none;">
-  <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:1.5rem;letter-spacing:1px;">حدد أسعار التوصيل لكل مدينة ليبية. ستظهر تلقائياً للزبائن عند الشراء.</p>
-  <div style="overflow-x:auto;">
-    <table class="shipping-table">
-      <thead>
-        <tr>
-          <th>المدينة</th>
-          <th>سعر التوصيل (د.ل)</th>
-          <th>مدة التوصيل</th>
-        </tr>
-      </thead>
-      <tbody id="shippingTableBody"></tbody>
-    </table>
-  </div>
-  <button class="submit-btn" style="margin-top:1.5rem;" onclick="saveShipping()">حفظ أسعار التوصيل ✦</button>
-</div>
-```
-
-  </div>
-</div>
-
 <script>
-// ===== DATA =====
-let products = JSON.parse(localStorage.getItem('luxur_products') || '[]');
-let cart = JSON.parse(localStorage.getItem('luxur_cart') || '[]');
+const catIcons={clothes:'👗',shoes:'👠',accessories:'💍'};
+const catNames={clothes:'ملابس',shoes:'أحذية',accessories:'إكسسوارات'};
 
-let sizes = JSON.parse(localStorage.getItem('luxur_sizes') || JSON.stringify({
-  clothes: ['XS','S','M','L','XL','XXL','36','38','40','42','44','46'],
-  shoes: ['35','36','37','38','39','40','41','42'],
-  accessories: ['قياس واحد','S','M','L']
-}));
+const DEFAULT_SHIPPING=[
+  {city:'طرابلس',price:15,days:'1-2 أيام'},{city:'بنغازي',price:25,days:'2-3 أيام'},
+  {city:'مصراتة',price:20,days:'2-3 أيام'},{city:'الزاوية',price:15,days:'1-2 أيام'},
+  {city:'البيضاء',price:30,days:'3-4 أيام'},{city:'درنة',price:35,days:'3-5 أيام'},
+  {city:'زليتن',price:20,days:'2-3 أيام'},{city:'الخمس',price:18,days:'2-3 أيام'},
+  {city:'سرت',price:25,days:'2-3 أيام'},{city:'سبها',price:40,days:'4-6 أيام'},
+  {city:'غريان',price:20,days:'2-3 أيام'},{city:'ترهونة',price:18,days:'2-3 أيام'},
+  {city:'المرج',price:28,days:'3-4 أيام'},{city:'أجدابيا',price:30,days:'3-4 أيام'},
+  {city:'شحات',price:32,days:'3-5 أيام'},{city:'توكرة',price:28,days:'3-4 أيام'},
+  {city:'براك',price:45,days:'4-6 أيام'},{city:'غدامس',price:50,days:'5-7 أيام'},
+  {city:'مورزق',price:50,days:'5-7 أيام'},{city:'الكفرة',price:60,days:'6-8 أيام'},
+];
 
-let shippingPrices = JSON.parse(localStorage.getItem('luxur_shipping') || JSON.stringify([
-  { city: 'طرابلس', price: 15, days: '1-2 أيام' },
-  { city: 'بنغازي', price: 25, days: '2-3 أيام' },
-  { city: 'مصراتة', price: 20, days: '2-3 أيام' },
-  { city: 'الزاوية', price: 15, days: '1-2 أيام' },
-  { city: 'البيضاء', price: 30, days: '3-4 أيام' },
-  { city: 'درنة', price: 35, days: '3-5 أيام' },
-  { city: 'زليتن', price: 20, days: '2-3 أيام' },
-  { city: 'الخمس', price: 18, days: '2-3 أيام' },
-  { city: 'سرت', price: 25, days: '2-3 أيام' },
-  { city: 'سبها', price: 40, days: '4-6 أيام' },
-  { city: 'غريان', price: 20, days: '2-3 أيام' },
-  { city: 'ترهونة', price: 18, days: '2-3 أيام' },
-  { city: 'المرج', price: 28, days: '3-4 أيام' },
-  { city: 'أجدابيا', price: 30, days: '3-4 أيام' },
-  { city: 'شحات', price: 32, days: '3-5 أيام' },
-  { city: 'توكرة', price: 28, days: '3-4 أيام' },
-  { city: 'براك', price: 45, days: '4-6 أيام' },
-  { city: 'غدامس', price: 50, days: '5-7 أيام' },
-  { city: 'مورزق', price: 50, days: '5-7 أيام' },
-  { city: 'الكفرة', price: 60, days: '6-8 أيام' },
-]));
+let products=JSON.parse(localStorage.getItem('luxur_products')||'[]');
+let shipping=JSON.parse(localStorage.getItem('luxur_shipping')||JSON.stringify(DEFAULT_SHIPPING));
+let cart=JSON.parse(localStorage.getItem('luxur_cart')||'[]');
+let curProduct=null,curSize=null;
 
-let selectedProductImages = [];
-let selectedSizesForProduct = [];
-let currentModalProduct = null;
-let selectedModalSize = null;
-
-// ===== INIT =====
-function init() {
-  populateCitySelect();
+function init(){
+  populateCities();
   renderProducts('all');
-  renderShippingTable();
-  renderPublicShipping();
-  renderFooterCities();
-  renderSizes();
+  renderShipping();
+  renderFooter();
   updateCartBadge();
-  updateCartTotals();
+  updateTotals();
   renderCartItems();
 }
 
-function save() {
-  localStorage.setItem('luxur_products', JSON.stringify(products));
-  localStorage.setItem('luxur_cart', JSON.stringify(cart));
-  localStorage.setItem('luxur_sizes', JSON.stringify(sizes));
-  localStorage.setItem('luxur_shipping', JSON.stringify(shippingPrices));
+function populateCities(){
+  const s=document.getElementById('citySelect');
+  s.innerHTML='<option value="">— اختري المدينة —</option>';
+  shipping.forEach(c=>{const o=document.createElement('option');o.value=c.city;o.textContent=c.city;s.appendChild(o);});
 }
 
-// ===== CITY =====
-function populateCitySelect() {
-  const sel = document.getElementById('citySelect');
-  sel.innerHTML = '<option value="">— اختر المدينة —</option>';
-  shippingPrices.forEach(s => {
-    const opt = document.createElement('option');
-    opt.value = s.city;
-    opt.textContent = s.city;
-    sel.appendChild(opt);
-  });
-}
-
-// ===== PRODUCTS =====
-const catIcons = { clothes: '👗', shoes: '👠', accessories: '💍' };
-const catNames = { clothes: 'ملابس', shoes: 'أحذية', accessories: 'إكسسوارات' };
-
-function renderProducts(filter) {
-  const grid = document.getElementById('productsGrid');
-  const filtered = filter === 'all' ? products : products.filter(p => p.cat === filter);
-
-  if (filtered.length === 0) {
-    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">
-      <div class="empty-icon">✦</div>
-      <div class="empty-text">لا توجد منتجات في هذا القسم بعد</div>
-    </div>`;
-    return;
-  }
-
-  grid.innerHTML = filtered.map(p => `
-    <div class="product-card" onclick="openProductModal(${p.id})">
-      ${p.img
-        ? `<img src="${p.img}" class="product-img" alt="${p.name}" />`
-        : `<div class="product-img-placeholder">
-            <div class="placeholder-icon">${catIcons[p.cat]}</div>
-            <div class="placeholder-text">${catNames[p.cat]}</div>
-           </div>`
-      }
-      <div class="product-badge">${catNames[p.cat]}</div>
-      <div class="product-overlay">
-        <button class="overlay-btn" onclick="event.stopPropagation();openProductModal(${p.id})">عرض التفاصيل</button>
-        <button class="overlay-btn" style="background:transparent;border:1px solid var(--gold);color:var(--gold);" onclick="event.stopPropagation();quickAddToCart(${p.id})">إضافة للسلة</button>
+function renderProducts(filter){
+  const grid=document.getElementById('productsGrid');
+  const list=filter==='all'?products:products.filter(p=>p.cat===filter);
+  if(list.length===0){grid.innerHTML='<div class="empty-state" style="grid-column:1/-1"><div class="empty-icon">✦</div><div class="empty-text">لا توجد منتجات في هذا القسم بعد</div></div>';return;}
+  grid.innerHTML=list.map(p=>`
+    <div class="product-card" onclick="openModal(${p.id})">
+      ${p.img?`<img class="prod-img" src="${p.img}" alt="${p.name}"/>`:`<div class="prod-placeholder"><div class="prod-ph-icon">${catIcons[p.cat]}</div><div class="prod-ph-txt">${catNames[p.cat]}</div></div>`}
+      <div class="prod-badge">${catNames[p.cat]}</div>
+      <div class="prod-overlay">
+        <button class="ov-btn" onclick="event.stopPropagation();openModal(${p.id})">عرض التفاصيل</button>
+        <button class="ov-btn-outline" onclick="event.stopPropagation();quickAdd(${p.id})">إضافة للسلة</button>
       </div>
-      <div class="product-info">
-        <div class="product-category">${catNames[p.cat]}</div>
-        <div class="product-name">${p.name}</div>
-        <div class="product-sizes">
-          ${(p.sizes || []).slice(0, 5).map(s => `<span class="size-tag">${s}</span>`).join('')}
-          ${(p.sizes || []).length > 5 ? `<span class="size-tag">+${p.sizes.length - 5}</span>` : ''}
-        </div>
-        <div class="product-price">${Number(p.price).toLocaleString('ar-LY')} <span>د.ل</span></div>
+      <div class="prod-info">
+        <div class="prod-cat">${catNames[p.cat]}</div>
+        <div class="prod-name">${p.name}</div>
+        <div class="prod-sizes">${(p.sizes||[]).slice(0,5).map(s=>`<span class="size-tag">${s}</span>`).join('')}${(p.sizes||[]).length>5?`<span class="size-tag">+${p.sizes.length-5}</span>`:''}</div>
+        <div class="prod-price">${Number(p.price).toLocaleString('ar-LY')} <span>د.ل</span></div>
       </div>
     </div>
   `).join('');
 }
 
-function filterProducts(cat, btn) {
-  document.querySelectorAll('.cat-tab').forEach(b => b.classList.remove('active'));
+function filterCat(cat,btn){
+  document.querySelectorAll('.cat-tab').forEach(b=>b.classList.remove('active'));
   btn.classList.add('active');
   renderProducts(cat);
 }
 
-// ===== ADD PRODUCT =====
-function handleImgUpload(e) {
-  const file = e.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = (ev) => {
-    selectedProductImages = [ev.target.result];
-    document.getElementById('imgPreview').innerHTML = `
-      <div class="img-preview-item">
-        <img src="${ev.target.result}" />
-        <button class="img-preview-remove" onclick="removeImg()">✕</button>
-      </div>
-    `;
-  };
-  reader.readAsDataURL(file);
+function renderShipping(){
+  const body=document.getElementById('shipTableBody');
+  body.innerHTML=shipping.map(s=>`<tr><td class="city-cell">${s.city}</td><td style="color:var(--gold);">${s.price} د.ل</td><td>${s.days}</td></tr>`).join('');
 }
 
-function removeImg() {
-  selectedProductImages = [];
-  document.getElementById('imgPreview').innerHTML = '';
-  document.getElementById('imgInput').value = '';
+function renderFooter(){
+  document.getElementById('footerCities').innerHTML=shipping.map(s=>`<span class="footer-city">${s.city}</span>`).join('');
 }
 
-function renderAvailSizes() {
-  const cat = document.getElementById('pCat').value;
-  const list = document.getElementById('availSizesList');
-  const availSizes = sizes[cat] || [];
-  list.innerHTML = availSizes.map(s => `
-    <span class="size-chip" style="cursor:pointer;${selectedSizesForProduct.includes(s) ? 'background:rgba(201,168,76,0.2);' : ''}"
-      onclick="toggleProductSize('${s}', this)">
-      ${s}
-    </span>
-  `).join('');
-}
-
-function toggleProductSize(s, el) {
-  if (selectedSizesForProduct.includes(s)) {
-    selectedSizesForProduct = selectedSizesForProduct.filter(x => x !== s);
-    el.style.background = '';
-  } else {
-    selectedSizesForProduct.push(s);
-    el.style.background = 'rgba(201,168,76,0.2)';
-  }
-}
-
-function addProduct() {
-  const name = document.getElementById('pName').value.trim();
-  const cat = document.getElementById('pCat').value;
-  const desc = document.getElementById('pDesc').value.trim();
-  const price = parseFloat(document.getElementById('pPrice').value);
-  const qty = parseInt(document.getElementById('pQty').value) || 0;
-
-  if (!name || !price) { notify('⚠ يرجى ملء جميع الحقول المطلوبة'); return; }
-
-  const product = {
-    id: Date.now(),
-    name, cat, desc, price, qty,
-    sizes: [...selectedSizesForProduct],
-    img: selectedProductImages[0] || null
-  };
-
-  products.unshift(product);
-  save();
-  renderProducts('all');
-  renderAdminProductsList();
-
-  // Reset
-  document.getElementById('pName').value = '';
-  document.getElementById('pDesc').value = '';
-  document.getElementById('pPrice').value = '';
-  document.getElementById('pQty').value = '';
-  selectedSizesForProduct = [];
-  selectedProductImages = [];
-  document.getElementById('imgPreview').innerHTML = '';
-  document.getElementById('imgInput').value = '';
-  renderAvailSizes();
-
-  notify('✦ تم إضافة المنتج بنجاح');
-  document.querySelectorAll('.cat-tab')[0].click();
-}
-
-function renderAdminProductsList() {
-  const list = document.getElementById('adminProductsList');
-  if (products.length === 0) {
-    list.innerHTML = '<div class="empty-state"><div class="empty-icon">📦</div><div class="empty-text">لا توجد منتجات بعد</div></div>';
-    return;
-  }
-  list.innerHTML = products.map(p => `
-    <div class="admin-product-row">
-      <div class="admin-product-info">
-        <div class="admin-product-name">${catIcons[p.cat]} ${p.name}</div>
-        <div class="admin-product-meta">${catNames[p.cat]} • ${Number(p.price).toLocaleString('ar-LY')} د.ل • ${p.qty} قطعة</div>
-      </div>
-      <div class="admin-product-actions">
-        <button class="action-btn delete" onclick="deleteProduct(${p.id})">حذف</button>
-      </div>
-    </div>
-  `).join('');
-}
-
-function deleteProduct(id) {
-  if (!confirm('هل تريد حذف هذا المنتج؟')) return;
-  products = products.filter(p => p.id !== id);
-  save();
-  renderProducts('all');
-  renderAdminProductsList();
-  notify('تم الحذف');
-}
-
-// ===== SIZES =====
-function renderSizes() {
-  ['clothes', 'shoes', 'accessories'].forEach(cat => {
-    const list = document.getElementById(`${cat}SizesList`);
-    if (!list) return;
-    list.innerHTML = (sizes[cat] || []).map(s => `
-      <span class="size-chip">
-        ${s}
-        <button class="size-chip-remove" onclick="removeSize('${cat}', '${s}')">✕</button>
-      </span>
-    `).join('');
-  });
-}
-
-function addSize(cat) {
-  const input = document.getElementById(`${cat}SizeInput`);
-  const val = input.value.trim();
-  if (!val) return;
-  if (!sizes[cat]) sizes[cat] = [];
-  if (!sizes[cat].includes(val)) {
-    sizes[cat].push(val);
-    save();
-    renderSizes();
-    renderAvailSizes();
-    notify(`تم إضافة مقاس ${val}`);
-  }
-  input.value = '';
-}
-
-function removeSize(cat, s) {
-  sizes[cat] = sizes[cat].filter(x => x !== s);
-  save();
-  renderSizes();
-  renderAvailSizes();
-}
-
-// ===== SHIPPING =====
-function renderShippingTable() {
-  const body = document.getElementById('shippingTableBody');
-  body.innerHTML = shippingPrices.map((s, i) => `
-    <tr>
-      <td class="city-name-cell">${s.city}</td>
-      <td><input class="price-input-cell" type="number" value="${s.price}" id="ship_price_${i}" /></td>
-      <td><input class="price-input-cell" type="text" value="${s.days}" id="ship_days_${i}" style="width:130px;" /></td>
-    </tr>
-  `).join('');
-}
-
-function saveShipping() {
-  shippingPrices.forEach((s, i) => {
-    const priceEl = document.getElementById(`ship_price_${i}`);
-    const daysEl = document.getElementById(`ship_days_${i}`);
-    if (priceEl) s.price = parseFloat(priceEl.value) || 0;
-    if (daysEl) s.days = daysEl.value;
-  });
-  save();
-  populateCitySelect();
-  renderPublicShipping();
-  renderFooterCities();
-  updateCartTotals();
-  notify('✦ تم حفظ أسعار التوصيل');
-}
-
-function renderPublicShipping() {
-  const body = document.getElementById('publicShippingBody');
-  body.innerHTML = shippingPrices.map(s => `
-    <tr>
-      <td class="city-name-cell">${s.city}</td>
-      <td style="color:var(--gold);">${s.price} د.ل</td>
-      <td>${s.days}</td>
-    </tr>
-  `).join('');
-}
-
-function renderFooterCities() {
-  const fc = document.getElementById('footerCities');
-  fc.innerHTML = shippingPrices.map(s => `<span class="footer-city">${s.city}</span>`).join('');
-}
-
-// ===== CART =====
-function toggleCart() {
-  const panel = document.getElementById('cartPanel');
-  const overlay = document.getElementById('cartOverlay');
-  panel.classList.toggle('open');
-  overlay.classList.toggle('active');
-}
-
-function quickAddToCart(id) {
-  const product = products.find(p => p.id === id);
-  if (!product) return;
-  const size = product.sizes && product.sizes.length > 0 ? product.sizes[0] : 'قياس واحد';
-  addToCart(product, size);
-}
-
-function addToCart(product, size) {
-  const existing = cart.find(i => i.id === product.id && i.size === size);
-  if (existing) {
-    existing.qty++;
-  } else {
-    cart.push({ id: product.id, name: product.name, price: product.price, cat: product.cat, size, qty: 1, img: product.img });
-  }
-  save();
-  updateCartBadge();
-  renderCartItems();
-  updateCartTotals();
-  notify(`✦ تمت الإضافة: ${product.name}`);
-}
-
-function removeFromCart(id, size) {
-  cart = cart.filter(i => !(i.id === id && i.size === size));
-  save();
-  updateCartBadge();
-  renderCartItems();
-  updateCartTotals();
-}
-
-function updateQty(id, size, delta) {
-  const item = cart.find(i => i.id === id && i.size === size);
-  if (!item) return;
-  item.qty += delta;
-  if (item.qty <= 0) removeFromCart(id, size);
-  else {
-    save();
-    renderCartItems();
-    updateCartTotals();
-  }
-}
-
-function renderCartItems() {
-  const el = document.getElementById('cartItems');
-  if (cart.length === 0) {
-    el.innerHTML = '<div class="empty-state"><div class="empty-icon">✦</div><div class="empty-text">السلة فارغة</div></div>';
-    return;
-  }
-  el.innerHTML = cart.map(item => `
-    <div class="cart-item">
-      <div class="cart-item-img">
-        ${item.img ? `<img src="${item.img}" style="width:100%;height:100%;object-fit:cover;" />` : catIcons[item.cat]}
-      </div>
-      <div class="cart-item-info">
-        <div class="cart-item-name">${item.name}</div>
-        <div class="cart-item-detail">المقاس: ${item.size}</div>
-        <div class="cart-item-price">${(item.price * item.qty).toLocaleString('ar-LY')} د.ل</div>
-        <div class="cart-quantity">
-          <button class="qty-btn" onclick="updateQty(${item.id}, '${item.size}', -1)">−</button>
-          <span class="qty-num">${item.qty}</span>
-          <button class="qty-btn" onclick="updateQty(${item.id}, '${item.size}', 1)">+</button>
-        </div>
-      </div>
-      <button class="cart-item-remove" onclick="removeFromCart(${item.id}, '${item.size}')">🗑</button>
-    </div>
-  `).join('');
-}
-
-function updateCartTotals() {
-  const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
-  const cityVal = document.getElementById('citySelect').value;
-  const cityData = shippingPrices.find(s => s.city === cityVal);
-  const shipping = cityData ? cityData.price : 0;
-  const total = subtotal + shipping;
-
-  document.getElementById('subtotalDisplay').textContent = subtotal.toLocaleString('ar-LY') + ' د.ل';
-  document.getElementById('shippingDisplay').textContent = shipping.toLocaleString('ar-LY') + ' د.ل';
-  document.getElementById('totalDisplay').textContent = total.toLocaleString('ar-LY') + ' د.ل';
-
-  const badge = document.getElementById('shippingBadge');
-  if (cityData) {
-    badge.style.display = 'block';
-    badge.textContent = `✦ التوصيل إلى ${cityData.city} • ${cityData.days}`;
-  } else {
-    badge.style.display = 'none';
-  }
-}
-
-function updateCartBadge() {
-  const total = cart.reduce((sum, i) => sum + i.qty, 0);
-  document.getElementById('cartBadge').textContent = total;
-}
-
-// ===== PRODUCT MODAL =====
-function openProductModal(id) {
-  const p = products.find(x => x.id === id);
-  if (!p) return;
-  currentModalProduct = p;
-  selectedModalSize = p.sizes && p.sizes.length > 0 ? p.sizes[0] : null;
-
-  document.getElementById('modalCat').textContent = catNames[p.cat];
-  document.getElementById('modalName').textContent = p.name;
-  document.getElementById('modalDesc').textContent = p.desc || 'منتج فاخر من مجموعة LUXUR SHOP';
-  document.getElementById('modalPrice').textContent = Number(p.price).toLocaleString('ar-LY') + ' د.ل';
-
-  const imgEl = document.getElementById('modalImg');
-  imgEl.innerHTML = p.img ? `<img src="${p.img}" style="width:100%;height:100%;object-fit:cover;" />` : `<div style="font-size:4rem;">${catIcons[p.cat]}</div>`;
-
-  const sizesEl = document.getElementById('modalSizes');
-  if (p.sizes && p.sizes.length > 0) {
-    sizesEl.innerHTML = p.sizes.map(s => `
-      <button class="modal-size-btn ${s === selectedModalSize ? 'selected' : ''}"
-        onclick="selectModalSize('${s}', this)">${s}</button>
-    `).join('');
-  } else {
-    sizesEl.innerHTML = '<span style="font-size:0.8rem;color:var(--text-muted);">لا توجد مقاسات محددة</span>';
-  }
-
+// MODAL
+function openModal(id){
+  const p=products.find(x=>x.id===id);if(!p)return;
+  curProduct=p;curSize=p.sizes&&p.sizes.length>0?p.sizes[0]:null;
+  document.getElementById('modalCat').textContent=catNames[p.cat];
+  document.getElementById('modalName').textContent=p.name;
+  document.getElementById('modalDesc').textContent=p.desc||'منتج فاخر من مجموعة LUXUR SHOP';
+  document.getElementById('modalPrice').textContent=Number(p.price).toLocaleString('ar-LY')+' د.ل';
+  const img=document.getElementById('modalImg');
+  img.innerHTML=p.img?`<img src="${p.img}" style="width:100%;height:100%;object-fit:cover;"/>`:`<div style="font-size:4rem;">${catIcons[p.cat]}</div>`;
+  const sz=document.getElementById('modalSizes');
+  sz.innerHTML=p.sizes&&p.sizes.length>0?p.sizes.map(s=>`<button class="modal-size-btn${s===curSize?' selected':''}" onclick="selSize('${s}',this)">${s}</button>`).join(''):'<span style="font-size:0.8rem;color:var(--text-muted);">لا توجد مقاسات</span>';
   document.getElementById('productModal').classList.add('open');
 }
 
-function selectModalSize(s, btn) {
-  selectedModalSize = s;
-  document.querySelectorAll('.modal-size-btn').forEach(b => b.classList.remove('selected'));
-  btn.classList.add('selected');
+function selSize(s,btn){curSize=s;document.querySelectorAll('.modal-size-btn').forEach(b=>b.classList.remove('selected'));btn.classList.add('selected');}
+function closeModal(){document.getElementById('productModal').classList.remove('open');curProduct=null;}
+
+function addFromModal(){
+  if(!curProduct)return;
+  addToCart(curProduct,curSize||'قياس واحد');
+  closeModal();toggleCart();
 }
 
-function closeModal() {
-  document.getElementById('productModal').classList.remove('open');
-  currentModalProduct = null;
+// CART
+function quickAdd(id){
+  const p=products.find(x=>x.id===id);if(!p)return;
+  addToCart(p,p.sizes&&p.sizes.length>0?p.sizes[0]:'قياس واحد');
 }
 
-function addToCartFromModal() {
-  if (!currentModalProduct) return;
-  const size = selectedModalSize || 'قياس واحد';
-  addToCart(currentModalProduct, size);
-  closeModal();
-  toggleCart();
+function addToCart(p,size){
+  const ex=cart.find(i=>i.id===p.id&&i.size===size);
+  if(ex)ex.qty++;
+  else cart.push({id:p.id,name:p.name,price:p.price,cat:p.cat,size,qty:1,img:p.img});
+  localStorage.setItem('luxur_cart',JSON.stringify(cart));
+  updateCartBadge();renderCartItems();updateTotals();
+  notify(`✦ تمت الإضافة: ${p.name}`);
 }
 
-// ===== ADMIN =====
-function openAdmin() {
-  document.getElementById('adminPanel').classList.add('open');
-  renderAdminProductsList();
+function removeFromCart(id,size){cart=cart.filter(i=>!(i.id===id&&i.size===size));localStorage.setItem('luxur_cart',JSON.stringify(cart));updateCartBadge();renderCartItems();updateTotals();}
+
+function updateQty(id,size,d){
+  const it=cart.find(i=>i.id===id&&i.size===size);if(!it)return;
+  it.qty+=d;
+  if(it.qty<=0)removeFromCart(id,size);
+  else{localStorage.setItem('luxur_cart',JSON.stringify(cart));renderCartItems();updateTotals();}
+}
+
+function renderCartItems(){
+  const el=document.getElementById('cartItems');
+  if(cart.length===0){el.innerHTML='<div class="empty-state"><div class="empty-icon">✦</div><div class="empty-text">السلة فارغة</div></div>';return;}
+  el.innerHTML=cart.map(it=>`
+    <div class="cart-item">
+      <div class="ci-img">${it.img?`<img src="${it.img}"/>`:(catIcons[it.cat]||'👗')}</div>
+      <div class="ci-info">
+        <div class="ci-name">${it.name}</div>
+        <div class="ci-detail">المقاس: ${it.size}</div>
+        <div class="ci-price">${(it.price*it.qty).toLocaleString('ar-LY')} د.ل</div>
+        <div class="ci-qty">
+          <button class="qty-btn" onclick="updateQty(${it.id},'${it.size}',-1)">−</button>
+          <span class="qty-n">${it.qty}</span>
+          <button class="qty-btn" onclick="updateQty(${it.id},'${it.size}',1)">+</button>
+        </div>
+      </div>
+      <button class="ci-rm" onclick="removeFromCart(${it.id},'${it.size}')">🗑</button>
+    </div>
+  `).join('');
+}
+
+function updateTotals(){
+  const sub=cart.reduce((s,i)=>s+i.price*i.qty,0);
+  const city=document.getElementById('citySelect').value;
+  const cd=shipping.find(s=>s.city===city);
+  const sh=cd?cd.price:0;
+  document.getElementById('subtotal').textContent=sub.toLocaleString('ar-LY')+' د.ل';
+  document.getElementById('shipCost').textContent=sh.toLocaleString('ar-LY')+' د.ل';
+  document.getElementById('totalAmt').textContent=(sub+sh).toLocaleString('ar-LY')+' د.ل';
+  const badge=document.getElementById('shipBadge');
+  if(cd){badge.style.display='block';badge.textContent=`✦ التوصيل إلى ${cd.city} • ${cd.days}`;}
+  else badge.style.display='none';
+}
+
+function updateCartBadge(){document.getElementById('cartBadge').textContent=cart.reduce((s,i)=>s+i.qty,0);}
+function toggleCart(){document.getElementById('cartPanel').classList.toggle('open');document.getElementById('cartOverlay').classList.toggle('active');}
+
+function notify(msg){const el=document.getElementById('notification');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),3000);}
+function scrollTo(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth'});}
+
+document.getElementById('productModal').addEventListener('click',function(e){if(e.target===this)closeModal();});
+
+// Refresh data every 30s in case admin updated
+setInterval(()=>{
+  products=JSON.parse(localStorage.getItem('luxur_products')||'[]');
+  shipping=JSON.parse(localStorage.getItem('luxur_shipping')||JSON.stringify(DEFAULT_SHIPPING));
+  renderProducts(document.querySelector('.cat-tab.active')?.dataset?.cat||'all');
+  renderShipping();populateCities();
+},30000);
+
+init();
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUXUR SHOP – لوحة التحكم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#C9A84C;--gold-light:#E8C96A;--gold-dark:#8B6914;--gold-gradient:linear-gradient(135deg,#8B6914,#C9A84C,#E8C96A,#C9A84C,#8B6914);--black:#0A0A0A;--dark:#111111;--dark2:#181818;--dark3:#222222;--white:#F5F0E8;--text-muted:#888;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--black);color:var(--white);font-family:'Cairo',Arial,sans-serif;min-height:100vh;}
+::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:var(--black);}::-webkit-scrollbar-thumb{background:var(--gold);}
+@keyframes shimmer{0%,100%{background-position:0% 50%;}50%{background-position:100% 50%;}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+
+/* LOGIN SCREEN */
+.login-screen{position:fixed;inset:0;background:var(–black);display:flex;align-items:center;justify-content:center;z-index:9999;flex-direction:column;gap:2rem;}
+.login-logo{font-family:‘Cormorant Garamond’,Georgia,serif;font-size:3rem;letter-spacing:8px;color:#C9A84C;background:var(–gold-gradient);background-size:200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 3s infinite;}
+.login-sub{font-size:0.7rem;letter-spacing:4px;color:var(–gold);opacity:0.6;}
+.login-box{background:var(–dark2);border:1px solid rgba(201,168,76,0.2);padding:2.5rem;width:340px;display:flex;flex-direction:column;gap:1.2rem;}
+.login-title{font-size:0.75rem;letter-spacing:3px;color:var(–gold);opacity:0.7;text-align:center;}
+.login-input{width:100%;background:var(–dark3);border:1px solid rgba(201,168,76,0.25);color:var(–white);font-family:‘Cairo’,Arial,sans-serif;font-size:0.95rem;padding:12px 16px;outline:none;transition:border-color 0.2s;text-align:center;letter-spacing:4px;}
+.login-input:focus{border-color:var(–gold);}
+.login-btn{background:var(–gold-gradient);background-size:200%;color:var(–black);border:none;padding:14px;font-family:‘Cairo’,Arial,sans-serif;font-size:0.95rem;font-weight:700;letter-spacing:2px;cursor:pointer;transition:all 0.3s;width:100%;}
+.login-btn:hover{background-position:right;}
+.login-error{font-size:0.8rem;color:#e74c3c;text-align:center;display:none;letter-spacing:1px;}
+.login-diamond{width:60px;height:60px;border:1.5px solid var(–gold);transform:rotate(45deg);display:flex;align-items:center;justify-content:center;margin:0 auto;}
+
+/* HEADER */
+header{position:fixed;top:0;left:0;right:0;z-index:1000;background:linear-gradient(180deg,rgba(0,0,0,0.98),rgba(0,0,0,0.85));backdrop-filter:blur(20px);border-bottom:1px solid rgba(201,168,76,0.2);padding:0 2rem;height:70px;display:flex;align-items:center;justify-content:space-between;}
+.logo-text-header{font-family:‘Cormorant Garamond’,Georgia,serif;font-size:1.4rem;font-weight:700;letter-spacing:4px;color:#C9A84C;background:var(–gold-gradient);background-size:200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 3s infinite;}
+.header-right{display:flex;gap:1rem;align-items:center;}
+.admin-badge{background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.3);color:var(–gold);font-size:0.7rem;padding:4px 12px;letter-spacing:2px;}
+.logout-btn{background:transparent;border:1px solid rgba(231,76,60,0.4);color:#e74c3c;font-family:‘Cairo’,Arial,sans-serif;font-size:0.75rem;padding:6px 14px;cursor:pointer;transition:all 0.2s;letter-spacing:1px;}
+.logout-btn:hover{background:rgba(231,76,60,0.1);}
+
+/* MAIN */
+.main-content{padding-top:70px;max-width:960px;margin:0 auto;padding-left:2rem;padding-right:2rem;}
+
+/* TABS */
+.admin-tabs{display:flex;gap:0;border:1px solid rgba(201,168,76,0.2);margin:2rem 0;flex-wrap:wrap;}
+.admin-tab{flex:1;min-width:120px;background:none;border:none;color:var(–gold);font-family:‘Cairo’,Arial,sans-serif;font-size:0.85rem;padding:14px 16px;cursor:pointer;letter-spacing:1px;opacity:0.6;border-left:1px solid rgba(201,168,76,0.2);transition:all 0.2s;}
+.admin-tab:first-child{border-left:none;}
+.admin-tab.active{opacity:1;background:rgba(201,168,76,0.1);}
+.admin-tab.active::after{content:’’;position:absolute;bottom:0;left:0;right:0;height:2px;background:var(–gold-gradient);}
+.admin-tab{position:relative;}
+
+/* SECTION TITLE */
+.sec-title{font-family:‘Cormorant Garamond’,Georgia,serif;font-size:1.8rem;color:#C9A84C;background:var(–gold-gradient);background-size:200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 3s infinite;letter-spacing:3px;margin-bottom:0.3rem;}
+.sec-sub{font-size:0.7rem;color:var(–gold);opacity:0.5;letter-spacing:3px;margin-bottom:2rem;}
+
+/* FORM */
+.form-group{margin-bottom:1.5rem;}
+.form-label{font-size:0.7rem;letter-spacing:2px;color:var(–gold);opacity:0.8;display:block;margin-bottom:0.5rem;}
+.form-input,.form-select,.form-textarea{width:100%;background:var(–dark2);border:1px solid rgba(201,168,76,0.25);color:var(–white);font-family:‘Cairo’,Arial,sans-serif;font-size:0.9rem;padding:11px 14px;transition:border-color 0.2s;resize:vertical;}
+.form-input:focus,.form-select:focus,.form-textarea:focus{outline:none;border-color:var(–gold);}
+.form-select{appearance:none;-webkit-appearance:none;cursor:pointer;background-image:url(“data:image/svg+xml,%3Csvg xmlns=‘http://www.w3.org/2000/svg’ width=‘12’ height=‘8’ viewBox=‘0 0 12 8’%3E%3Cpath d=‘M1 1l5 5 5-5’ stroke=’%23C9A84C’ stroke-width=‘1.5’ fill=‘none’/%3E%3C/svg%3E”);background-repeat:no-repeat;background-position:left 12px center;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.submit-btn{background:var(–gold-gradient);background-size:200%;color:var(–black);border:none;padding:14px 40px;font-family:‘Cairo’,Arial,sans-serif;font-size:0.95rem;font-weight:700;letter-spacing:2px;cursor:pointer;transition:all 0.3s;width:100%;}
+.submit-btn:hover{background-position:right;}
+
+/* SIZES */
+.sizes-block{background:var(–dark2);border:1px solid rgba(201,168,76,0.12);padding:1.2rem;margin-bottom:1rem;}
+.sizes-block-title{font-size:0.7rem;letter-spacing:3px;color:var(–gold);opacity:0.7;margin-bottom:1rem;}
+.sizes-list{display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1rem;}
+.size-chip{border:1px solid rgba(201,168,76,0.4);color:var(–gold);font-size:0.75rem;padding:4px 10px;display:flex;align-items:center;gap:6px;}
+.size-chip-x{background:none;border:none;color:rgba(201,168,76,0.5);cursor:pointer;font-size:0.9rem;padding:0;}
+.size-chip-x:hover{color:#e74c3c;}
+.add-size-row{display:flex;gap:0.5rem;}
+.add-size-inp{flex:1;background:var(–dark3);border:1px solid rgba(201,168,76,0.2);color:var(–white);font-family:‘Cairo’,Arial,sans-serif;font-size:0.85rem;padding:8px 12px;outline:none;}
+.add-size-inp:focus{border-color:var(–gold);}
+.add-size-btn{background:rgba(201,168,76,0.15);border:1px solid rgba(201,168,76,0.4);color:var(–gold);font-size:1rem;padding:8px 16px;cursor:pointer;}
+.add-size-btn:hover{background:rgba(201,168,76,0.25);}
+
+/* PRODUCT SIZE SELECTOR */
+.sizes-manager{background:var(–dark2);border:1px solid rgba(201,168,76,0.2);padding:1.2rem;margin-bottom:1rem;}
+.sizes-manager-title{font-size:0.7rem;letter-spacing:2px;color:var(–gold);opacity:0.7;margin-bottom:1rem;}
+.selectable-size{border:1px solid rgba(201,168,76,0.3);color:var(–gold);font-size:0.75rem;padding:5px 12px;cursor:pointer;transition:all 0.2s;display:inline-block;margin:3px;}
+.selectable-size.sel{background:rgba(201,168,76,0.2);border-color:var(–gold);}
+
+/* IMG UPLOAD */
+.img-upload-area{border:2px dashed rgba(201,168,76,0.25);padding:2rem;text-align:center;cursor:pointer;transition:border-color 0.2s;background:var(–dark2);}
+.img-upload-area:hover{border-color:var(–gold);}
+.img-upload-icon{font-size:2.5rem;opacity:0.4;margin-bottom:0.5rem;}
+.img-upload-text{font-size:0.8rem;color:var(–gold);opacity:0.6;letter-spacing:1px;}
+.img-preview{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.8rem;}
+.img-prev-item{position:relative;width:80px;height:80px;overflow:hidden;}
+.img-prev-item img{width:100%;height:100%;object-fit:cover;}
+.img-prev-rm{position:absolute;top:2px;right:2px;width:18px;height:18px;background:rgba(0,0,0,0.8);border:none;color:#e74c3c;font-size:0.8rem;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+
+/* PRODUCTS LIST */
+.prod-list{display:flex;flex-direction:column;gap:0.8rem;}
+.prod-row{background:var(–dark2);border:1px solid rgba(201,168,76,0.12);padding:1rem 1.5rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;}
+.prod-row-img{width:50px;height:65px;object-fit:cover;border:1px solid rgba(201,168,76,0.2);flex-shrink:0;}
+.prod-row-icon{width:50px;height:65px;background:var(–dark3);border:1px solid rgba(201,168,76,0.2);display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0;}
+.prod-row-info{flex:1;}
+.prod-row-name{font-family:‘Cormorant Garamond’,Georgia,serif;font-size:1rem;color:var(–white);}
+.prod-row-meta{font-size:0.75rem;color:var(–text-muted);margin-top:0.2rem;}
+.del-btn{background:none;border:1px solid rgba(231,76,60,0.3);color:#e74c3c;font-size:0.8rem;padding:6px 12px;cursor:pointer;font-family:‘Cairo’,Arial,sans-serif;transition:all 0.2s;}
+.del-btn:hover{background:rgba(231,76,60,0.1);}
+
+/* SHIPPING */
+.ship-table{width:100%;border-collapse:collapse;}
+.ship-table th{background:rgba(201,168,76,0.08);color:var(–gold);font-size:0.7rem;letter-spacing:2px;padding:10px 14px;text-align:right;border:1px solid rgba(201,168,76,0.1);}
+.ship-table td{padding:8px 14px;border:1px solid rgba(201,168,76,0.08);font-size:0.85rem;color:var(–text-muted);background:var(–dark2);}
+.ship-inp{background:var(–dark3);border:1px solid rgba(201,168,76,0.2);color:var(–gold);font-family:‘Cairo’,Arial,sans-serif;font-size:0.85rem;padding:6px 10px;width:100px;text-align:center;outline:none;}
+.ship-inp:focus{border-color:var(–gold);}
+.city-cell{color:var(–white)!important;font-weight:600;}
+
+/* STATS */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:1rem;margin-bottom:2rem;}
+.stat-card{background:var(–dark2);border:1px solid rgba(201,168,76,0.12);padding:1.5rem;text-align:center;}
+.stat-num{font-family:‘Cormorant Garamond’,Georgia,serif;font-size:2.5rem;color:#C9A84C;line-height:1;}
+.stat-label{font-size:0.65rem;letter-spacing:2px;color:var(–gold);opacity:0.6;margin-top:0.4rem;}
+
+/* NOTIFY */
+.notification{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(20px);background:var(–dark2);border:1px solid rgba(201,168,76,0.4);color:var(–gold);padding:12px 24px;font-size:0.85rem;letter-spacing:1px;opacity:0;transition:all 0.4s;z-index:5000;pointer-events:none;white-space:nowrap;}
+.notification.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* EMPTY */
+.empty-state{text-align:center;padding:4rem 2rem;color:rgba(201,168,76,0.3);}
+.empty-icon{font-size:3rem;margin-bottom:1rem;}
+.empty-text{font-size:0.8rem;letter-spacing:2px;}
+
+@media(max-width:768px){.form-row{grid-template-columns:1fr;}.admin-tabs{flex-direction:column;}.admin-tab{border-left:none;border-top:1px solid rgba(201,168,76,0.2);}.admin-tab:first-child{border-top:none;}}
+</style>
+
+</head>
+<body>
+
+<!-- LOGIN SCREEN -->
+
+<div class="login-screen" id="loginScreen">
+  <div class="login-diamond"></div>
+  <div class="login-logo">LUXUR</div>
+  <div class="login-sub">✦ لوحة التحكم ✦</div>
+  <div class="login-box">
+    <div class="login-title">أدخل كلمة المرور للدخول</div>
+    <input class="login-input" type="password" id="pwInput" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()" />
+    <div class="login-error" id="loginError">⚠ كلمة المرور غير صحيحة</div>
+    <button class="login-btn" onclick="doLogin()">دخول ✦</button>
+  </div>
+</div>
+
+<!-- MAIN APP (hidden until login) -->
+
+<div id="mainApp" style="display:none;">
+
+<header>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <div style="width:32px;height:32px;border:1.5px solid var(--gold);transform:rotate(45deg);"></div>
+    <div class="logo-text-header">LUXUR SHOP</div>
+  </div>
+  <div class="header-right">
+    <div class="admin-badge">⚙ لوحة التحكم</div>
+    <button class="logout-btn" onclick="doLogout()">خروج ↩</button>
+  </div>
+</header>
+
+<div class="main-content" style="padding-bottom:4rem;">
+
+  <div style="padding-top:2rem;">
+    <div class="sec-title">لوحة التحكم</div>
+    <div class="sec-sub">✦ إدارة متجر LUXUR SHOP ✦</div>
+  </div>
+
+  <!-- STATS -->
+
+  <div class="stats-grid" id="statsGrid"></div>
+
+  <!-- TABS -->
+
+  <div class="admin-tabs">
+    <button class="admin-tab active" onclick="switchTab('addProduct',this)">➕ إضافة منتج</button>
+    <button class="admin-tab" onclick="switchTab('manageProducts',this)">📦 المنتجات</button>
+    <button class="admin-tab" onclick="switchTab('manageSizes',this)">📏 المقاسات</button>
+    <button class="admin-tab" onclick="switchTab('manageShipping',this)">🚚 التوصيل</button>
+  </div>
+
+  <!-- ADD PRODUCT -->
+
+  <div id="tab-addProduct">
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">اسم المنتج *</label>
+        <input class="form-input" id="pName" placeholder="مثال: فستان سهرة أنيق" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">القسم *</label>
+        <select class="form-select" id="pCat" onchange="renderAvailSizes()">
+          <option value="clothes">👗 ملابس</option>
+          <option value="shoes">👠 أحذية</option>
+          <option value="accessories">💍 إكسسوارات</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">الوصف</label>
+      <textarea class="form-textarea" id="pDesc" rows="3" placeholder="وصف المنتج..."></textarea>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">السعر (دينار ليبي) *</label>
+        <input class="form-input" id="pPrice" type="number" placeholder="0" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">الكمية المتوفرة</label>
+        <input class="form-input" id="pQty" type="number" placeholder="0" />
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">المقاسات المتوفرة</label>
+      <div class="sizes-manager">
+        <div class="sizes-manager-title">انقر على المقاس لاختياره</div>
+        <div id="availSizesList"></div>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">صورة المنتج</label>
+      <div class="img-upload-area" onclick="document.getElementById('imgInput').click()">
+        <div class="img-upload-icon">📷</div>
+        <div class="img-upload-text">انقر لرفع الصورة</div>
+      </div>
+      <input type="file" id="imgInput" style="display:none" accept="image/*" onchange="handleImg(event)" />
+      <div class="img-preview" id="imgPreview"></div>
+    </div>
+    <button class="submit-btn" onclick="addProduct()">✦ إضافة المنتج</button>
+  </div>
+
+  <!-- MANAGE PRODUCTS -->
+
+  <div id="tab-manageProducts" style="display:none;">
+    <div class="prod-list" id="prodList"></div>
+  </div>
+
+  <!-- MANAGE SIZES -->
+
+  <div id="tab-manageSizes" style="display:none;">
+    <div class="sizes-block">
+      <div class="sizes-block-title">📏 مقاسات الملابس</div>
+      <div class="sizes-list" id="clothesSizesList"></div>
+      <div class="add-size-row">
+        <input class="add-size-inp" id="clothesSizeInput" placeholder="أضف مقاس (مثال: XL أو 42)" />
+        <button class="add-size-btn" onclick="addSize('clothes')">+</button>
+      </div>
+    </div>
+    <div class="sizes-block">
+      <div class="sizes-block-title">👠 مقاسات الأحذية</div>
+      <div class="sizes-list" id="shoesSizesList"></div>
+      <div class="add-size-row">
+        <input class="add-size-inp" id="shoesSizeInput" placeholder="أضف مقاس (مثال: 38)" />
+        <button class="add-size-btn" onclick="addSize('shoes')">+</button>
+      </div>
+    </div>
+    <div class="sizes-block">
+      <div class="sizes-block-title">💍 مقاسات الإكسسوارات</div>
+      <div class="sizes-list" id="accessoriesSizesList"></div>
+      <div class="add-size-row">
+        <input class="add-size-inp" id="accessoriesSizeInput" placeholder="أضف مقاس" />
+        <button class="add-size-btn" onclick="addSize('accessories')">+</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MANAGE SHIPPING -->
+
+  <div id="tab-manageShipping" style="display:none;">
+    <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:1.5rem;letter-spacing:1px;">أسعار التوصيل لكل مدينة — تظهر تلقائياً للزبائن.</p>
+    <div style="overflow-x:auto;">
+      <table class="ship-table">
+        <thead><tr><th>المدينة</th><th>السعر (د.ل)</th><th>مدة التوصيل</th></tr></thead>
+        <tbody id="shipBody"></tbody>
+      </table>
+    </div>
+    <button class="submit-btn" style="margin-top:1.5rem;" onclick="saveShipping()">حفظ أسعار التوصيل ✦</button>
+  </div>
+
+</div>
+</div><!-- end mainApp -->
+
+<div class="notification" id="notification"></div>
+
+<script>
+// ===== PASSWORD =====
+const ADMIN_PASSWORD = 'luxur2025';
+
+function doLogin() {
+  const pw = document.getElementById('pwInput').value;
+  if (pw === ADMIN_PASSWORD) {
+    document.getElementById('loginScreen').style.display = 'none';
+    document.getElementById('mainApp').style.display = 'block';
+    sessionStorage.setItem('luxur_admin', '1');
+    init();
+  } else {
+    document.getElementById('loginError').style.display = 'block';
+    document.getElementById('pwInput').value = '';
+    document.getElementById('pwInput').focus();
+  }
+}
+
+function doLogout() {
+  sessionStorage.removeItem('luxur_admin');
+  location.reload();
+}
+
+// Auto-login if session exists
+if (sessionStorage.getItem('luxur_admin') === '1') {
+  document.getElementById('loginScreen').style.display = 'none';
+  document.getElementById('mainApp').style.display = 'block';
+}
+
+// ===== DATA =====
+let products = [];
+let sizes = {};
+let shippingPrices = [];
+let selSizes = [];
+let selImg = null;
+
+const DEFAULT_SIZES = {
+  clothes:['XS','S','M','L','XL','XXL','36','38','40','42','44','46'],
+  shoes:['35','36','37','38','39','40','41','42'],
+  accessories:['قياس واحد','S','M','L']
+};
+const DEFAULT_SHIPPING = [
+  {city:'طرابلس',price:15,days:'1-2 أيام'},{city:'بنغازي',price:25,days:'2-3 أيام'},
+  {city:'مصراتة',price:20,days:'2-3 أيام'},{city:'الزاوية',price:15,days:'1-2 أيام'},
+  {city:'البيضاء',price:30,days:'3-4 أيام'},{city:'درنة',price:35,days:'3-5 أيام'},
+  {city:'زليتن',price:20,days:'2-3 أيام'},{city:'الخمس',price:18,days:'2-3 أيام'},
+  {city:'سرت',price:25,days:'2-3 أيام'},{city:'سبها',price:40,days:'4-6 أيام'},
+  {city:'غريان',price:20,days:'2-3 أيام'},{city:'ترهونة',price:18,days:'2-3 أيام'},
+  {city:'المرج',price:28,days:'3-4 أيام'},{city:'أجدابيا',price:30,days:'3-4 أيام'},
+  {city:'شحات',price:32,days:'3-5 أيام'},{city:'توكرة',price:28,days:'3-4 أيام'},
+  {city:'براك',price:45,days:'4-6 أيام'},{city:'غدامس',price:50,days:'5-7 أيام'},
+  {city:'مورزق',price:50,days:'5-7 أيام'},{city:'الكفرة',price:60,days:'6-8 أيام'},
+];
+
+const catIcons={clothes:'👗',shoes:'👠',accessories:'💍'};
+const catNames={clothes:'ملابس',shoes:'أحذية',accessories:'إكسسوارات'};
+
+function loadData(){
+  products=JSON.parse(localStorage.getItem('luxur_products')||'[]');
+  sizes=JSON.parse(localStorage.getItem('luxur_sizes')||JSON.stringify(DEFAULT_SIZES));
+  shippingPrices=JSON.parse(localStorage.getItem('luxur_shipping')||JSON.stringify(DEFAULT_SHIPPING));
+}
+
+function saveData(){
+  localStorage.setItem('luxur_products',JSON.stringify(products));
+  localStorage.setItem('luxur_sizes',JSON.stringify(sizes));
+  localStorage.setItem('luxur_shipping',JSON.stringify(shippingPrices));
+}
+
+function init(){
+  loadData();
+  renderStats();
   renderAvailSizes();
+  renderProdList();
   renderSizes();
-  renderShippingTable();
+  renderShipTable();
 }
 
-function closeAdmin() {
-  document.getElementById('adminPanel').classList.remove('open');
+// ===== STATS =====
+function renderStats(){
+  const grid=document.getElementById('statsGrid');
+  const totalVal=products.reduce((s,p)=>s+p.price,0);
+  grid.innerHTML=`
+    <div class="stat-card"><div class="stat-num">${products.length}</div><div class="stat-label">إجمالي المنتجات</div></div>
+    <div class="stat-card"><div class="stat-num">${products.filter(p=>p.cat==='clothes').length}</div><div class="stat-label">ملابس</div></div>
+    <div class="stat-card"><div class="stat-num">${products.filter(p=>p.cat==='shoes').length}</div><div class="stat-label">أحذية</div></div>
+    <div class="stat-card"><div class="stat-num">${products.filter(p=>p.cat==='accessories').length}</div><div class="stat-label">إكسسوارات</div></div>
+    <div class="stat-card"><div class="stat-num">${shippingPrices.length}</div><div class="stat-label">مدن التوصيل</div></div>
+  `;
 }
 
-function switchAdminTab(tab, btn) {
-  document.querySelectorAll('.admin-tab').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  ['addProduct','manageProducts','manageSizes','manageShipping'].forEach(t => {
-    const el = document.getElementById(`tab-${t}`);
-    if (el) el.style.display = t === tab ? '' : 'none';
+// ===== ADD PRODUCT =====
+function handleImg(e){
+  const file=e.target.files[0];if(!file)return;
+  const r=new FileReader();
+  r.onload=ev=>{
+    selImg=ev.target.result;
+    document.getElementById('imgPreview').innerHTML=`<div class="img-prev-item"><img src="${selImg}"/><button class="img-prev-rm" onclick="removeImg()">✕</button></div>`;
+  };
+  r.readAsDataURL(file);
+}
+function removeImg(){selImg=null;document.getElementById('imgPreview').innerHTML='';document.getElementById('imgInput').value='';}
+
+function renderAvailSizes(){
+  const cat=document.getElementById('pCat').value;
+  const list=document.getElementById('availSizesList');
+  const avail=sizes[cat]||[];
+  list.innerHTML=avail.map(s=>`<span class="selectable-size${selSizes.includes(s)?' sel':''}" onclick="toggleSize('${s}',this)">${s}</span>`).join('');
+}
+
+function toggleSize(s,el){
+  if(selSizes.includes(s)){selSizes=selSizes.filter(x=>x!==s);el.classList.remove('sel');}
+  else{selSizes.push(s);el.classList.add('sel');}
+}
+
+function addProduct(){
+  const name=document.getElementById('pName').value.trim();
+  const cat=document.getElementById('pCat').value;
+  const desc=document.getElementById('pDesc').value.trim();
+  const price=parseFloat(document.getElementById('pPrice').value);
+  const qty=parseInt(document.getElementById('pQty').value)||0;
+  if(!name||!price){notify('⚠ يرجى ملء الاسم والسعر');return;}
+  products.unshift({id:Date.now(),name,cat,desc,price,qty,sizes:[...selSizes],img:selImg});
+  saveData();
+  // Reset
+  document.getElementById('pName').value='';
+  document.getElementById('pDesc').value='';
+  document.getElementById('pPrice').value='';
+  document.getElementById('pQty').value='';
+  selSizes=[];selImg=null;
+  document.getElementById('imgPreview').innerHTML='';
+  document.getElementById('imgInput').value='';
+  renderAvailSizes();
+  renderStats();
+  renderProdList();
+  notify('✦ تم إضافة المنتج بنجاح');
+}
+
+// ===== PROD LIST =====
+function renderProdList(){
+  const list=document.getElementById('prodList');
+  if(products.length===0){list.innerHTML='<div class="empty-state"><div class="empty-icon">📦</div><div class="empty-text">لا توجد منتجات بعد</div></div>';return;}
+  list.innerHTML=products.map(p=>`
+    <div class="prod-row">
+      ${p.img?`<img class="prod-row-img" src="${p.img}"/>`:`<div class="prod-row-icon">${catIcons[p.cat]}</div>`}
+      <div class="prod-row-info">
+        <div class="prod-row-name">${p.name}</div>
+        <div class="prod-row-meta">${catNames[p.cat]} • ${Number(p.price).toLocaleString()} د.ل • ${p.qty} قطعة • مقاسات: ${(p.sizes||[]).join(', ')||'—'}</div>
+      </div>
+      <button class="del-btn" onclick="delProduct(${p.id})">🗑 حذف</button>
+    </div>
+  `).join('');
+}
+
+function delProduct(id){
+  if(!confirm('هل تريد حذف هذا المنتج؟'))return;
+  products=products.filter(p=>p.id!==id);
+  saveData();renderProdList();renderStats();notify('تم الحذف');
+}
+
+// ===== SIZES =====
+function renderSizes(){
+  ['clothes','shoes','accessories'].forEach(cat=>{
+    const el=document.getElementById(`${cat}SizesList`);
+    if(!el)return;
+    el.innerHTML=(sizes[cat]||[]).map(s=>`<span class="size-chip">${s}<button class="size-chip-x" onclick="removeSize('${cat}','${s}')">✕</button></span>`).join('');
   });
-  if (tab === 'addProduct') renderAvailSizes();
-  if (tab === 'manageProducts') renderAdminProductsList();
-  if (tab === 'manageSizes') renderSizes();
-  if (tab === 'manageShipping') renderShippingTable();
 }
 
-document.getElementById('pCat').addEventListener('change', renderAvailSizes);
+function addSize(cat){
+  const inp=document.getElementById(`${cat}SizeInput`);
+  const v=inp.value.trim();if(!v)return;
+  if(!sizes[cat])sizes[cat]=[];
+  if(!sizes[cat].includes(v)){sizes[cat].push(v);saveData();renderSizes();renderAvailSizes();notify(`تم إضافة مقاس ${v}`);}
+  inp.value='';
+}
+
+function removeSize(cat,s){
+  sizes[cat]=sizes[cat].filter(x=>x!==s);
+  saveData();renderSizes();renderAvailSizes();
+}
+
+// ===== SHIPPING =====
+function renderShipTable(){
+  document.getElementById('shipBody').innerHTML=shippingPrices.map((s,i)=>`
+    <tr>
+      <td class="city-cell">${s.city}</td>
+      <td><input class="ship-inp" type="number" value="${s.price}" id="sp_${i}"/></td>
+      <td><input class="ship-inp" type="text" value="${s.days}" id="sd_${i}" style="width:130px;"/></td>
+    </tr>
+  `).join('');
+}
+
+function saveShipping(){
+  shippingPrices.forEach((s,i)=>{
+    const p=document.getElementById(`sp_${i}`);
+    const d=document.getElementById(`sd_${i}`);
+    if(p)s.price=parseFloat(p.value)||0;
+    if(d)s.days=d.value;
+  });
+  saveData();notify('✦ تم حفظ أسعار التوصيل');
+}
+
+// ===== TABS =====
+function switchTab(tab,btn){
+  document.querySelectorAll('.admin-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  ['addProduct','manageProducts','manageSizes','manageShipping'].forEach(t=>{
+    const el=document.getElementById(`tab-${t}`);
+    if(el)el.style.display=t===tab?'':'none';
+  });
+  if(tab==='manageProducts')renderProdList();
+  if(tab==='manageSizes')renderSizes();
+  if(tab==='manageShipping')renderShipTable();
+  if(tab==='addProduct')renderAvailSizes();
+}
 
 // ===== NOTIFY =====
-function notify(msg) {
-  const el = document.getElementById('notification');
-  el.textContent = msg;
-  el.classList.add('show');
-  setTimeout(() => el.classList.remove('show'), 3000);
+function notify(msg){
+  const el=document.getElementById('notification');
+  el.textContent=msg;el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'),3000);
 }
 
-// ===== HELPERS =====
-function scrollToSection(id) {
-  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-}
-
-// Close modal on backdrop click
-document.getElementById('productModal').addEventListener('click', function(e) {
-  if (e.target === this) closeModal();
-});
-
-// ===== BOOT =====
-init();
+// Auto init if already logged in
+if(sessionStorage.getItem('luxur_admin')==='1') init();
 </script>
 
 </body>
